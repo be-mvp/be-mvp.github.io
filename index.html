@@ -25,8 +25,10 @@
                    font-size:18px; color:var(--ink); }
   h1 { font-weight:800; font-size:clamp(19px, 5.4vw, 26px); line-height:1.2; text-transform:uppercase; letter-spacing:.3px; }
   h1 em { display:block; margin-top:12px; font-style:normal; font-family:"Press Start 2P", monospace;
-          font-size:clamp(15px, 4.6vw, 22px); line-height:1.4; color:var(--violet);
-          text-shadow:3px 3px 0 #000, 4px 4px 0 rgba(244,239,230,.25); }
+          font-size:clamp(15px, 4.6vw, 22px); line-height:1.4;
+          background:linear-gradient(180deg, #D8B4FE 0%, #A855F7 60%, #8B3FE0 100%);
+          -webkit-background-clip:text; background-clip:text; color:transparent;
+          filter:drop-shadow(3px 3px 0 #000); }
   h1 em:after { content:"▮"; margin-left:6px; animation:blink 1s steps(1) infinite; }
   @keyframes blink { 50% { opacity:0 } }
   .frame { position:relative; width:100%; max-width:420px; margin:20px 0 10px; border:3px solid var(--ink);
@@ -44,6 +46,11 @@
           box-shadow:5px 5px 0 var(--violet); text-align:center; }
   .next.show { display:inline-block; animation:pop .4s ease-out; }
   @keyframes pop { from { transform:scale(.85); opacity:0 } to { transform:none; opacity:1 } }
+  .soon { position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; gap:16px;
+          padding:24px; text-align:center; background:radial-gradient(ellipse at 50% 40%, rgba(168,85,247,.18), transparent 70%), #000; }
+  .soon.show { display:flex; }
+  .soon b { font-family:"Press Start 2P", monospace; font-size:14px; line-height:1.6; color:var(--violet); }
+  .soon span { font-size:15px; line-height:1.45; color:#cfc8da; max-width:280px; }
   .foot { margin-top:28px; font-family:"Press Start 2P", monospace; font-size:8px; color:var(--dim); }
   .foot b { color:var(--violet); }
 </style>
@@ -57,6 +64,7 @@
     <video id="v" playsinline webkit-playsinline preload="metadata" disablepictureinpicture
            controlslist="nodownload noplaybackrate noremoteplayback nofullscreen"></video>
     <button class="play" id="play"><span>▶ СМОТРЕТЬ</span></button>
+    <div class="soon" id="soon"><b>УРОК СКОРО<br>ВЫЙДЕТ</b><span>Я его дозаписываю. Как только выложу — бот пришлёт ссылку сюда.</span></div>
   </div>
   <div class="bar"><i id="fill"></i></div>
   <div class="hint" id="hint">Кнопка дальше появится, когда досмотришь</div>
@@ -82,6 +90,10 @@
   v.src = q.get('demo') ? 'demo.mp4' : L.src;
   next.textContent = L.next;
   next.href = bot ? `https://t.me/${bot}?start=w${n}` : '#';
+
+  // Видео урока ещё нет на сайте — вместо чёрного экрана заглушка «урок скоро»
+  v.onerror = () => { play.style.display = 'none'; document.getElementById('soon').classList.add('show');
+                      hint.textContent = ''; document.querySelector('.bar').style.display = 'none'; };
 
   let reached = 0, done = false;
   play.onclick = () => { v.play(); };
