@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Библиотека MVP · гайды</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mvp.css">
+<style>
+  .grid { display:grid; gap:14px; margin:0 6px; }
+  .item { display:flex; gap:16px; align-items:center; text-decoration:none; border:3px solid var(--line); background:var(--panel);
+          padding:16px; position:relative; transition:border-color .15s, transform .15s; }
+  .item:hover, .item:active { border-color:var(--violet); transform:translate(-2px,-2px); box-shadow:4px 4px 0 var(--violet); }
+  .slot { flex:none; width:78px; height:78px; border:3px solid var(--ink); background:#000; display:flex; align-items:center;
+          justify-content:center; font-weight:800; font-size:26px; box-shadow:0 0 0 3px #000, 0 0 0 5px var(--violet); }
+  .slot.s { font-size:19px; }
+  .item h2 { font-weight:800; font-size:18px; line-height:1.15; text-transform:uppercase; }
+  .item p { color:#a9a2b3; font-size:13.5px; line-height:1.4; margin-top:5px; }
+  .tag { display:inline-block; margin-top:9px; font-family:"Press Start 2P", monospace; font-size:8px; padding:5px 7px;
+         border:2px solid var(--violet); color:var(--violet); }
+  .tag.lock { border-color:var(--dim); color:var(--dim); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hud px"><span>БИБЛИОТЕКА <b>MVP</b></span><span>ГАЙДОВ <b>5</b> · <b>0 ₽</b></span></div>
+  <img class="logo" src="logo.png" alt="MVP">
+  <div class="dialog">
+    <h1>Всё, что я раздаю <span class="v">бесплатно</span></h1>
+    <p>Гайды, с которых я начинал сам. Открывай, сохраняй, применяй — без регистрации.</p>
+  </div>
+
+  <div class="lbl">ОТКРЫТЬ НА САЙТЕ</div>
+  <div class="grid">
+    <a class="item" href="700.html"><div class="slot"><span class="v">700</span></div>
+      <div><h2>700 источников клиентов</h2><p>Онлайн и офлайн площадки. Отмечай, каких у тебя ещё нет, — это твой список на неделю.</p><span class="tag">▶ ОТКРЫТЬ</span></div></a>
+    <a class="item" href="4u.html"><div class="slot"><span class="v">4U</span></div>
+      <div><h2>100 заголовков по формуле 4U</h2><p>Польза, цифры, срок, отличие. Готовые примеры и конструктор своего заголовка.</p><span class="tag">▶ ОТКРЫТЬ</span></div></a>
+  </div>
+
+  <div class="lbl">ЗАБРАТЬ В БОТЕ</div>
+  <div class="grid">
+    <a class="item" data-bot="svyazka"><div class="slot s"><span class="v">5 ШАГ</span></div>
+      <div><h2>Связка первых денег</h2><p>Услуга → исполнитель → профиль → клиенты → первая продажа.</p><span class="tag lock">♥ В БОТЕ</span></div></a>
+    <a class="item" data-bot="udalenka"><div class="slot"><span class="v">$</span></div>
+      <div><h2>Валютная удалёнка</h2><p>Цифры, резюме, LinkedIn. Как получать в валюте, не уезжая.</p><span class="tag lock">♥ В БОТЕ</span></div></a>
+    <a class="item" data-bot="manager"><div class="slot s"><span class="v">7 ДН</span></div>
+      <div><h2>Менеджер за 7 дней</h2><p>Упаковка, отклики, собеседование. Работа для тех, кто умеет договариваться.</p><span class="tag lock">♥ В БОТЕ</span></div></a>
+  </div>
+
+  <div class="foot">♥ <b>BE MVP.</b> MOST VALUABLE PLAYER</div>
+</div>
+<script src="mvp.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>100 заголовков по формуле 4U · MVP</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mvp.css">
+<style>
+  .u { display:inline-block; font-style:normal; font-family:"Press Start 2P", monospace; font-size:8px; padding:3px 4px 2px;
+       margin:0 2px; vertical-align:2px; border:2px solid; }
+  .u1 { color:#C084FC; border-color:#C084FC; } .u2 { color:#F4EFE6; border-color:#F4EFE6; }
+  .u3 { color:#ff6b81; border-color:#ff6b81; } .u4 { color:#7dd3fc; border-color:#7dd3fc; }
+  .four { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 6px; }
+  .four div { border:3px solid var(--line); background:var(--panel); padding:14px 12px; }
+  .four b { display:block; font-weight:800; font-size:16px; text-transform:uppercase; margin-top:9px; }
+  .four span { display:block; font-size:13px; color:#a9a2b3; line-height:1.4; margin-top:5px; }
+  .make { margin:0 6px; border:3px solid var(--violet); background:#000; padding:16px; box-shadow:5px 5px 0 var(--violet); }
+  .make label { display:block; margin-top:12px; font-size:13px; color:#a9a2b3; }
+  .make label:first-child { margin-top:0; }
+  .make input { width:100%; margin-top:6px; background:var(--panel); border:2px solid var(--line); color:var(--ink); font:600 15px Manrope; padding:10px; outline:none; }
+  .make input:focus { border-color:var(--violet); }
+  .out { margin-top:16px; border-top:2px dashed var(--line); padding-top:14px; font-weight:800; font-size:19px; line-height:1.4; min-height:30px; }
+  .out:empty:before { content:"Заполни поля — заголовок соберётся здесь"; color:#5a5463; font-weight:600; font-size:14px; }
+  .copy { margin-top:12px; font-family:"Press Start 2P", monospace; font-size:9px; padding:10px 12px; background:var(--violet);
+          color:var(--ink); border:2px solid var(--ink); cursor:pointer; }
+  .filters { display:flex; gap:8px; margin:0 6px 4px; flex-wrap:wrap; }
+  .filters button { font-family:"Press Start 2P", monospace; font-size:8px; padding:8px 9px; background:#000; color:var(--dim); border:2px solid var(--line); cursor:pointer; }
+  .filters button.on { color:var(--ink); border-color:var(--violet); background:rgba(168,85,247,.14); }
+  .hl { margin:10px 6px 0; display:flex; gap:12px; border:3px solid var(--line); background:var(--panel); padding:13px 14px; }
+  .hl .n { flex:none; font-family:"Press Start 2P", monospace; font-size:9px; color:var(--violet); padding-top:4px; }
+  .hl p { font-size:15px; line-height:1.5; }
+  .hl.hide { display:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hud px"><a href="index.html">‹ БИБЛИОТЕКА</a><span>ГАЙД <b>4U</b></span></div>
+  <div class="dialog">
+    <span class="big v">100</span>
+    <h1>заголовков по формуле 4U</h1>
+    <p>Заголовок решает, дочитают тебя или пролистают. Формула 4U — четыре вещи, которые должны быть в первой строке поста, рилса или оффера.</p>
+  </div>
+
+  <div class="lbl">ФОРМУЛА</div>
+  <div class="four">
+    <div><i class="u u1">1U</i><b>Польза</b><span>Что человек получит. Деньги, клиенты, время, спокойствие.</span></div>
+    <div><i class="u u2">2U</i><b>Цифры</b><span>Конкретика: сколько, во сколько раз, за какую цену.</span></div>
+    <div><i class="u u3">3U</i><b>Срок</b><span>Когда будет результат. «За 7 дней», «уже сегодня».</span></div>
+    <div><i class="u u4">4U</i><b>Отличие</b><span>Почему у тебя иначе: метод, гарантия, условие.</span></div>
+  </div>
+
+  <div class="lbl">СОБЕРИ СВОЙ</div>
+  <div class="make">
+    <label>1U · Польза<input id="f1" placeholder="Первые клиенты на монтаж"></label>
+    <label>2U · Цифры<input id="f2" placeholder="от 40 000 ₽"></label>
+    <label>3U · Срок<input id="f3" placeholder="за 14 дней"></label>
+    <label>4U · Отличие<input id="f4" placeholder="без рекламы, через переписки"></label>
+    <div class="out" id="out"></div>
+    <button class="copy" id="copy">СКОПИРОВАТЬ</button>
+  </div>
+
+  <div class="lbl">100 ПРИМЕРОВ</div>
+  <div class="filters" id="filters"><button class="on" data-f="">ВСЕ</button><button data-f="(1U)">1U</button><button data-f="(2U)">2U</button><button data-f="(3U)">3U</button><button data-f="(4U)">4U</button><button data-f="all">ВСЕ 4</button></div>
+  <div id="list"></div>
+
+  <div class="dialog" style="margin-top:34px">
+    <h1>Заголовок продаёт <span class="v">клик</span>. Не больше.</h1>
+    <p>Дальше человека держит текст, а покупает он после разговора. Как я это делаю — в гайде «Связка первых денег».</p>
+  </div>
+  <a class="btn" data-bot="svyazka">♥ ЗАБРАТЬ «СВЯЗКУ ПЕРВЫХ ДЕНЕГ»</a>
+  <a class="btn alt" href="700.html">СЛЕДУЮЩИЙ ГАЙД: 700 ИСТОЧНИКОВ →</a>
+  <div class="note">Примеры собраны по открытым материалам о формуле 4U. Оформление — BE MVP.</div>
+  <div class="foot">♥ <b>BE MVP.</b> MOST VALUABLE PLAYER</div>
+</div>
+<script src="mvp.js"></script>
+<script>
+(async () => {
+  const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const chips = (t) => esc(t).replace(/\((\d)U\)/g, '<i class="u u$1">$1U</i>');
+  const data = await (await fetch('data/4u.json')).json();
+  const list = document.getElementById('list');
+  data.forEach((t, i) => { const d = document.createElement('div'); d.className = 'hl'; d.dataset.t = t;
+    d.innerHTML = `<span class="n">${String(i + 1).padStart(3, '0')}</span><p>${chips(t)}</p>`; list.appendChild(d); });
+  document.getElementById('filters').addEventListener('click', (e) => {
+    const f = e.target.dataset.f; if (f === undefined) return;
+    [...e.currentTarget.children].forEach((b) => b.classList.toggle('on', b === e.target));
+    list.querySelectorAll('.hl').forEach((d) => { const t = d.dataset.t;
+      const ok = !f || (f === 'all' ? ['(1U)', '(2U)', '(3U)', '(4U)'].every((x) => t.includes(x)) : t.includes(f));
+      d.classList.toggle('hide', !ok); });
+  });
+  const ids = ['f1', 'f2', 'f3', 'f4'], out = document.getElementById('out');
+  const plain = () => ids.map((id) => document.getElementById(id).value.trim()).filter(Boolean).join(' ');
+  const draw = () => { out.innerHTML = ids.map((id, i) => { const v = document.getElementById(id).value.trim();
+      return v ? `${esc(v)} <i class="u u${i + 1}">${i + 1}U</i>` : ''; }).filter(Boolean).join(' '); };
+  ids.forEach((id) => document.getElementById(id).addEventListener('input', draw));
+  document.getElementById('copy').onclick = async (e) => { const t = plain(); if (!t) return;
+    try { await navigator.clipboard.writeText(t); e.target.textContent = 'СКОПИРОВАНО ✓'; } catch { e.target.textContent = 'ВЫДЕЛИ И СКОПИРУЙ'; }
+    setTimeout(() => (e.target.textContent = 'СКОПИРОВАТЬ'), 1800); };
+})();
+</script>
+</body>
+</html>

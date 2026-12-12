@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>700 источников клиентов · MVP</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mvp.css">
+<style>
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:0 6px; }
+  .stats div { border:3px solid var(--line); background:var(--panel); padding:12px 10px; }
+  .stats b { display:block; font-weight:800; font-size:26px; }
+  .stats span { font-size:12px; color:#a9a2b3; }
+  .bar { position:sticky; top:0; z-index:5; background:rgba(8,8,8,.94); backdrop-filter:blur(6px); margin:22px -14px 0;
+         padding:10px 20px; border-bottom:2px solid var(--line); }
+  .bar .row { max-width:640px; margin:0 auto; display:flex; gap:10px; align-items:center; }
+  .bar input { flex:1; min-width:0; background:#000; border:3px solid var(--ink); color:var(--ink); font:600 15px Manrope;
+               padding:10px 12px; outline:none; }
+  .bar input:focus { border-color:var(--violet); }
+  .cnt { flex:none; font-family:"Press Start 2P", monospace; font-size:9px; line-height:1.6; text-align:right; color:var(--dim); }
+  .cnt b { color:var(--violet); font-weight:400; font-size:13px; }
+  .tabs { max-width:640px; margin:10px auto 0; display:flex; gap:8px; }
+  .tabs button { flex:1; font-family:"Press Start 2P", monospace; font-size:8px; line-height:1.5; padding:9px 4px; background:#000;
+                 color:var(--dim); border:2px solid var(--line); cursor:pointer; }
+  .tabs button.on { color:var(--ink); border-color:var(--violet); background:rgba(168,85,247,.14); }
+  details { margin:12px 6px 0; border:3px solid var(--line); background:var(--panel); }
+  details[open] { border-color:#5b3d86; }
+  summary { list-style:none; cursor:pointer; padding:15px 16px; display:flex; justify-content:space-between; align-items:center;
+            font-weight:800; font-size:17px; text-transform:uppercase; }
+  summary::-webkit-details-marker { display:none; }
+  summary i { font-style:normal; font-family:"Press Start 2P", monospace; font-size:9px; color:var(--dim); }
+  details[open] summary i.arr { transform:rotate(90deg); }
+  summary .arr { display:inline-block; color:var(--violet); margin-left:10px; transition:transform .15s; }
+  .body { padding:0 16px 14px; }
+  .h { margin:16px 0 6px; padding:9px 12px; border-left:4px solid var(--violet); background:#16101f; font-weight:800; font-size:15.5px; }
+  .g { margin:12px 0 4px; font-weight:800; font-size:14px; color:#d8cfe6; }
+  .p { margin:8px 0; color:#a9a2b3; font-size:14px; line-height:1.45; }
+  label.b { display:flex; gap:10px; align-items:flex-start; padding:6px 0; font-size:14.5px; line-height:1.35; cursor:pointer; }
+  label.b2 { padding-left:16px; }
+  label.b input { appearance:none; flex:none; width:18px; height:18px; margin-top:1px; border:3px solid var(--dim); background:#000; cursor:pointer; }
+  label.b input:checked { background:var(--violet); border-color:var(--violet); box-shadow:0 0 10px rgba(168,85,247,.6); }
+  label.b input:checked + span { color:var(--ink); }
+  label.b span { color:#cfc8da; }
+  .hide { display:none !important; }
+  mark { background:rgba(168,85,247,.35); color:var(--ink); }
+  .empty { text-align:center; color:var(--dim); margin:30px 0; font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hud px"><a href="index.html">‹ БИБЛИОТЕКА</a><span>ГАЙД <b>700</b></span></div>
+  <div class="dialog">
+    <span class="big v">700</span>
+    <h1>источников клиентов</h1>
+    <p>Обычно все сидят на 1–2 источниках и жалуются, что клиентов нет. Пролистай и отметь площадки, которые ты ещё не пробовал, — это и есть твой список на неделю.</p>
+  </div>
+  <div class="stats"><div><b class="v" id="s0">194</b><span>онлайн</span></div><div><b class="v" id="s1">442</b><span>офлайн</span></div><div><b class="v" id="s2">64</b><span>онлайн + офлайн</span></div></div>
+</div>
+
+<div class="bar">
+  <div class="row"><input id="q" type="search" placeholder="Найти: яндекс, флаеры, доски…" autocomplete="off">
+    <div class="cnt">ОТМЕЧЕНО<br><b id="done">0</b></div></div>
+  <div class="tabs" id="tabs"></div>
+</div>
+
+<div class="wrap">
+  <div id="list"></div>
+  <div class="empty hide" id="empty">Ничего не нашлось. Попробуй другое слово.</div>
+
+  <div class="dialog" style="margin-top:34px">
+    <h1>Площадки — это <span class="v">половина</span></h1>
+    <p>Вторая половина — что ты там говоришь и что продаёшь. С этого я и начинал: одна услуга, один профиль, первые клиенты за неделю.</p>
+  </div>
+  <a class="btn" data-bot="svyazka">♥ ЗАБРАТЬ «СВЯЗКУ ПЕРВЫХ ДЕНЕГ»</a>
+  <a class="btn alt" href="4u.html">СЛЕДУЮЩИЙ ГАЙД: 100 ЗАГОЛОВКОВ 4U →</a>
+  <div class="note">Подборка собрана по открытым материалам. Оформление — BE MVP.<br>* Instagram и Facebook принадлежат Meta, признанной в РФ экстремистской.</div>
+  <div class="foot">♥ <b>BE MVP.</b> MOST VALUABLE PLAYER</div>
+</div>
+<script src="mvp.js"></script>
+<script>
+(async () => {
+  const KEY = 'mvp700';
+  const saved = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
+  const data = await (await fetch('data/700.json')).json();
+  const list = document.getElementById('list'), tabs = document.getElementById('tabs');
+  const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let id = 0, part = -1;
+  data.forEach((p, pi) => {
+    const b = document.createElement('button'); b.textContent = p.name.toUpperCase(); b.onclick = () => setPart(pi === part ? -1 : pi); tabs.appendChild(b);
+    p.sections.forEach((s) => {
+      const d = document.createElement('details'); d.dataset.part = pi;
+      let n = 0, html = '';
+      s.rows.forEach(([k, t]) => {
+        if (k === 'h') html += `<div class="h" data-t="${esc(t.toLowerCase())}">${esc(t)}</div>`;
+        else if (k === 'g') html += `<div class="g">${esc(t)}</div>`;
+        else if (k === 'p') html += `<div class="p">${esc(t)}</div>`;
+        else { const i = 'x' + (id++); n++; html += `<label class="b ${k}" data-t="${esc(t.toLowerCase())}"><input type="checkbox" data-id="${i}"${saved.has(i) ? ' checked' : ''}><span>${esc(t)}</span></label>`; }
+      });
+      d.innerHTML = `<summary><span>${esc(s.name)}</span><span><i>${n}</i><i class="arr">▶</i></span></summary><div class="body">${html}</div>`;
+      list.appendChild(d);
+    });
+  });
+  const done = document.getElementById('done');
+  const upd = () => { done.textContent = saved.size; localStorage.setItem(KEY, JSON.stringify([...saved])); };
+  list.addEventListener('change', (e) => { const i = e.target.dataset.id; if (!i) return; e.target.checked ? saved.add(i) : saved.delete(i); upd(); });
+  upd();
+  function setPart(pi) {
+    part = pi; [...tabs.children].forEach((b, i) => b.classList.toggle('on', i === pi));
+    filter();
+  }
+  const q = document.getElementById('q');
+  function filter() {
+    const s = q.value.trim().toLowerCase(); let any = false;
+    list.querySelectorAll('details').forEach((d) => {
+      const okPart = part < 0 || +d.dataset.part === part;
+      let hits = 0;
+      let under = false;   // заголовок площадки совпал — показываем все её пункты
+      d.querySelectorAll('[data-t]').forEach((el) => {
+        const m = !s || el.dataset.t.includes(s);
+        if (el.classList.contains('h')) { under = !!s && m; if (m && s) hits++; return; }
+        const ok = m || under; el.classList.toggle('hide', !ok); if (ok && s) hits++; });
+      const show = okPart && (!s || hits > 0 || d.querySelector('summary').textContent.toLowerCase().includes(s));
+      d.classList.toggle('hide', !show); if (show) any = true;
+      if (s) d.open = show; 
+    });
+    document.getElementById('empty').classList.toggle('hide', any);
+  }
+  q.addEventListener('input', filter);
+})();
+</script>
+</body>
+</html>
