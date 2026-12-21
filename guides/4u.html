@@ -3,101 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#080808">
 <title>100 заголовков по формуле 4U · MVP</title>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;800&family=Press+Start+2P&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="mvp.css">
+<meta name="description" content="Формула 4U, 100 примеров и конструктор заголовка.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../mvp.css">
 <style>
-  .u { display:inline-block; font-style:normal; font-family:"Press Start 2P", monospace; font-size:8px; padding:3px 4px 2px;
-       margin:0 2px; vertical-align:2px; border:2px solid; }
-  .u1 { color:#C084FC; border-color:#C084FC; } .u2 { color:#F4EFE6; border-color:#F4EFE6; }
-  .u3 { color:#ff6b81; border-color:#ff6b81; } .u4 { color:#7dd3fc; border-color:#7dd3fc; }
-  .four { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 6px; }
-  .four div { border:3px solid var(--line); background:var(--panel); padding:14px 12px; }
-  .four b { display:block; font-weight:800; font-size:16px; text-transform:uppercase; margin-top:9px; }
-  .four span { display:block; font-size:13px; color:#a9a2b3; line-height:1.4; margin-top:5px; }
-  .make { margin:0 6px; border:3px solid var(--violet); background:#000; padding:16px; box-shadow:5px 5px 0 var(--violet); }
-  .make label { display:block; margin-top:12px; font-size:13px; color:#a9a2b3; }
-  .make label:first-child { margin-top:0; }
-  .make input { width:100%; margin-top:6px; background:var(--panel); border:2px solid var(--line); color:var(--ink); font:600 15px Manrope; padding:10px; outline:none; }
-  .make input:focus { border-color:var(--violet); }
-  .out { margin-top:16px; border-top:2px dashed var(--line); padding-top:14px; font-weight:800; font-size:19px; line-height:1.4; min-height:30px; }
-  .out:empty:before { content:"Заполни поля — заголовок соберётся здесь"; color:#5a5463; font-weight:600; font-size:14px; }
-  .copy { margin-top:12px; font-family:"Press Start 2P", monospace; font-size:9px; padding:10px 12px; background:var(--violet);
-          color:var(--ink); border:2px solid var(--ink); cursor:pointer; }
-  .filters { display:flex; gap:8px; margin:0 6px 4px; flex-wrap:wrap; }
-  .filters button { font-family:"Press Start 2P", monospace; font-size:8px; padding:8px 9px; background:#000; color:var(--dim); border:2px solid var(--line); cursor:pointer; }
-  .filters button.on { color:var(--ink); border-color:var(--violet); background:rgba(168,85,247,.14); }
-  .hl { margin:10px 6px 0; display:flex; gap:12px; border:3px solid var(--line); background:var(--panel); padding:13px 14px; }
-  .hl .n { flex:none; font-family:"Press Start 2P", monospace; font-size:9px; color:var(--violet); padding-top:4px; }
-  .hl p { font-size:15px; line-height:1.5; }
-  .hl.hide { display:none; }
-</style>
+.four{display:grid;grid-template-columns:1fr 1fr;gap:14px}.four>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}.four p{font-size:15.5px;color:#d0cbd6}.u{display:inline-grid;place-items:center;font:700 12px var(--sans);font-style:normal;padding:2px 8px;border-radius:7px;color:#0b0612;vertical-align:2px}.four .u{font-size:17px;padding:9px 12px;border-radius:12px;margin-bottom:14px}.u1{background:#d8b4fe}.u2{background:#a855f7}.u3{background:#7e22ce}.u4{background:#9333ea}
+.make label{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-top:14px}.make input{display:block;width:100%;height:50px;margin-top:6px;border-radius:13px;border:1px solid var(--line);background:#080808;padding:0 16px;color:var(--ink);font-size:16px;font-weight:400}.make input::placeholder{color:#7a7486}.make .btn{margin-top:20px}.out{font:800 clamp(22px,4.4vw,31px)/1.3 var(--serif);min-height:84px;padding-bottom:16px;border-bottom:1px solid var(--line)}.out.ph{color:#7a7486}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:6px}.tabs button{border:1px solid var(--line);background:none;border-radius:99px;padding:8px 16px;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer}.tabs .on{background:var(--gold2);color:#0b0612}
+.hl{display:flex;gap:16px;padding:17px 0;border-bottom:1px solid var(--line)}.hl .n{font:800 16px var(--serif);color:var(--gold);width:32px;flex:none}@media(max-width:560px){.four{grid-template-columns:1fr 1fr;gap:10px}.four>div{padding:16px}}
+.four>div{border-radius:10px!important;position:relative;overflow:hidden}.four .u{font:400 18px var(--px)!important;border-radius:0!important;padding:12px 14px!important;box-shadow:inset -4px -4px 0 rgba(0,0,0,.25),inset 4px 4px 0 rgba(255,255,255,.25)}.four h3{font-size:24px}
+.u{border-radius:0!important;font-family:var(--px)!important;font-weight:400!important;font-size:10px!important;padding:4px 6px!important}.u1{background:#e9d5ff!important}.u2{background:#c084fc!important}.u3{background:#a855f7!important}.u4{background:#7e22ce!important;color:#f4efe6!important}
+.anat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px;margin:22px 0 14px}.anat small{font:400 10.5px var(--px);color:var(--gold)}.anat p{font:800 clamp(24px,4.6vw,36px)/1.35 var(--serif);margin:16px 0}
+.anat span{padding:0 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background .5s calc(var(--k)*.45s + .3s),color .5s calc(var(--k)*.45s + .3s)}.anat.in .s1{background:#e9d5ff;color:#0b0612}.anat.in .s2{background:#c084fc;color:#0b0612}.anat.in .s3{background:#a855f7;color:#0b0612}.anat.in .s4{background:#7e22ce}
+.anat .lbl{display:flex;flex-wrap:wrap;gap:8px}
+.hl{background:var(--card);border:1px solid var(--line)!important;border-radius:10px;padding:16px 18px!important;margin-top:10px}.hl .n{font:400 12px var(--px)!important;padding-top:4px}.hl p{font-weight:600}
+.make{border-color:rgba(168,85,247,.45)!important;box-shadow:6px 6px 0 #3b1f5c}</style>
 </head>
 <body>
-<div class="wrap">
-  <div class="hud px"><a href="index.html">‹ БИБЛИОТЕКА</a><span>ГАЙД <b>4U</b></span></div>
-  <div class="dialog">
-    <span class="big v">100</span>
-    <h1>заголовков по формуле 4U</h1>
-    <p>Заголовок решает, дочитают тебя или пролистают. Формула 4U — четыре вещи, которые должны быть в первой строке поста, рилса или оффера.</p>
-  </div>
-
-  <div class="lbl">ФОРМУЛА</div>
-  <div class="four">
-    <div><i class="u u1">1U</i><b>Польза</b><span>Что человек получит. Деньги, клиенты, время, спокойствие.</span></div>
-    <div><i class="u u2">2U</i><b>Цифры</b><span>Конкретика: сколько, во сколько раз, за какую цену.</span></div>
-    <div><i class="u u3">3U</i><b>Срок</b><span>Когда будет результат. «За 7 дней», «уже сегодня».</span></div>
-    <div><i class="u u4">4U</i><b>Отличие</b><span>Почему у тебя иначе: метод, гарантия, условие.</span></div>
-  </div>
-
-  <div class="lbl">СОБЕРИ СВОЙ</div>
-  <div class="make">
-    <label>1U · Польза<input id="f1" placeholder="Первые клиенты на монтаж"></label>
-    <label>2U · Цифры<input id="f2" placeholder="от 40 000 ₽"></label>
-    <label>3U · Срок<input id="f3" placeholder="за 14 дней"></label>
-    <label>4U · Отличие<input id="f4" placeholder="без рекламы, через переписки"></label>
-    <div class="out" id="out"></div>
-    <button class="copy" id="copy">СКОПИРОВАТЬ</button>
-  </div>
-
-  <div class="lbl">100 ПРИМЕРОВ</div>
-  <div class="filters" id="filters"><button class="on" data-f="">ВСЕ</button><button data-f="(1U)">1U</button><button data-f="(2U)">2U</button><button data-f="(3U)">3U</button><button data-f="(4U)">4U</button><button data-f="all">ВСЕ 4</button></div>
-  <div id="list"></div>
-
-  <div class="dialog" style="margin-top:34px">
-    <h1>Заголовок продаёт <span class="v">клик</span>. Не больше.</h1>
-    <p>Дальше человека держит текст, а покупает он после разговора. Как я это делаю — в гайде «Связка первых денег».</p>
-  </div>
-  <a class="btn" data-bot="svyazka">♥ ЗАБРАТЬ «СВЯЗКУ ПЕРВЫХ ДЕНЕГ»</a>
-  <a class="btn alt" href="700.html">СЛЕДУЮЩИЙ ГАЙД: 700 ИСТОЧНИКОВ →</a>
-  <div class="note">Примеры собраны по открытым материалам о формуле 4U. Оформление — BE MVP.</div>
-  <div class="foot">♥ <b>BE MVP.</b> MOST VALUABLE PLAYER</div>
-</div>
-<script src="mvp.js"></script>
-<script>
-(async () => {
-  const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const chips = (t) => esc(t).replace(/\((\d)U\)/g, '<i class="u u$1">$1U</i>');
-  const data = await (await fetch('data/4u.json')).json();
-  const list = document.getElementById('list');
-  data.forEach((t, i) => { const d = document.createElement('div'); d.className = 'hl'; d.dataset.t = t;
-    d.innerHTML = `<span class="n">${String(i + 1).padStart(3, '0')}</span><p>${chips(t)}</p>`; list.appendChild(d); });
-  document.getElementById('filters').addEventListener('click', (e) => {
-    const f = e.target.dataset.f; if (f === undefined) return;
-    [...e.currentTarget.children].forEach((b) => b.classList.toggle('on', b === e.target));
-    list.querySelectorAll('.hl').forEach((d) => { const t = d.dataset.t;
-      const ok = !f || (f === 'all' ? ['(1U)', '(2U)', '(3U)', '(4U)'].every((x) => t.includes(x)) : t.includes(f));
-      d.classList.toggle('hide', !ok); });
-  });
-  const ids = ['f1', 'f2', 'f3', 'f4'], out = document.getElementById('out');
-  const plain = () => ids.map((id) => document.getElementById(id).value.trim()).filter(Boolean).join(' ');
-  const draw = () => { out.innerHTML = ids.map((id, i) => { const v = document.getElementById(id).value.trim();
-      return v ? `${esc(v)} <i class="u u${i + 1}">${i + 1}U</i>` : ''; }).filter(Boolean).join(' '); };
-  ids.forEach((id) => document.getElementById(id).addEventListener('input', draw));
-  document.getElementById('copy').onclick = async (e) => { const t = plain(); if (!t) return;
-    try { await navigator.clipboard.writeText(t); e.target.textContent = 'СКОПИРОВАНО ✓'; } catch { e.target.textContent = 'ВЫДЕЛИ И СКОПИРУЙ'; }
-    setTimeout(() => (e.target.textContent = 'СКОПИРОВАТЬ'), 1800); };
-})();
-</script>
+<div id="prog"></div>
+<header><div class="wrap wide"><a class="brand" data-bot="mvp">be <i>mvp.</i></a><nav class="nav"><a class="on" data-bot="mvp">В бота</a></nav></div></header>
+<main class="wrap">
+<div style="height:44px"></div>
+<div class="eyebrow">Гайд · Заголовки</div>
+<h1>100 заголовков <i>по формуле 4U</i></h1>
+<div class="by"><span>6 мин чтения</span><span class="pill">Конструктор</span></div>
+<div class="cover w-ig4u ig " data-fx="tile:1U|2U|3U|4U" data-n="15"><div class="igx i4u"><div style="--k:0"><em>1U</em><span>Польза</span></div><div style="--k:1"><em>2U</em><span>Цифры</span></div><div style="--k:2"><em>3U</em><span>Срок</span></div><div style="--k:3"><em>4U</em><span>Отличие</span></div></div><div class="ct"><small>Гайд · Заголовки</small><b class="s">100 заголовков<br><i>по формуле 4U</i></b><span>Примеры и конструктор своего</span></div><div class="lg">be <i>mvp.</i></div></div>
+<p class="lead rv" style="margin-top:34px">Первая строка решает, дочитают тебя или пролистают. В сильной строке есть четыре вещи.</p>
+<div class="card learn rv"><div class="eyebrow">Что узнаешь</div><ul><li>Из каких четырёх частей собирается заголовок</li><li>Как собрать свой за две минуты</li><li>100 примеров с разметкой по частям</li></ul></div>
+<h2>Четыре части</h2>
+<div class="anat rv"><small>Разбор одного заголовка</small><p><span class="s1" style="--k:0">Первые клиенты на монтаж</span> <span class="s2" style="--k:1">от 40 000 ₽</span> <span class="s3" style="--k:2">за 14 дней</span> <span class="s4" style="--k:3">без рекламы</span></p><div class="lbl"><i class="u u1">1U польза</i><i class="u u2">2U цифры</i><i class="u u3">3U срок</i><i class="u u4">4U отличие</i></div></div>
+<div class="four rv"><div><i class="u u1">1U</i><h3>Польза</h3><p>Что человек получит: деньги, клиентов, время.</p></div><div><i class="u u2">2U</i><h3>Цифры</h3><p>Сколько, во сколько раз, за какую цену.</p></div><div><i class="u u3">3U</i><h3>Срок</h3><p>Когда будет результат: за 7 дней, уже сегодня.</p></div><div><i class="u u4">4U</i><h3>Отличие</h3><p>Почему у тебя иначе: метод, условие.</p></div></div>
+<h2>Собери свой</h2>
+<div class="card make rv"><div class="out" id="out"></div><label>Польза<input id="f1" placeholder="Первые клиенты на монтаж"></label><label>Цифры<input id="f2" placeholder="от 40 000 ₽"></label><label>Срок<input id="f3" placeholder="за 14 дней"></label><label>Отличие<input id="f4" placeholder="без рекламы, через переписки"></label><button class="btn" id="cp">Скопировать</button>
+<p class="mut" style="margin-top:14px">Обещай только то, что можешь сделать.</p></div>
+<h2>100 примеров</h2>
+<div class="tabs" id="filters"><button class="on" data-f="">Все</button><button data-f="(1U)">Польза</button><button data-f="(2U)">Цифры</button><button data-f="(3U)">Срок</button><button data-f="(4U)">Отличие</button><button data-f="all">Все 4 сразу</button></div>
+<div id="list"></div><p class="mut" style="margin-top:20px">Это примеры формулы. В своём заголовке обещай только то, что можешь сделать.</p><section class="end rv"><div class="eyebrow">Дальше</div><h2>Заголовок продаёт <i>клик</i>. Не больше</h2><p>Дальше человека держит разговор. Как его вести — в гайде «Связка первых денег».</p>
+<div class="btns"><a class="btn" data-pay>Войти в MVP</a><a class="btn ghost" data-bot="svyazka">Продолжить в боте</a></div></section>
+</main>
+<footer><div class="wrap wide">© 2026 be mvp.<br>Instagram и Facebook принадлежат Meta, признанной в РФ экстремистской.</div></footer>
+<a class="btn stick" data-bot="svyazka">▶ Смотреть 3 урока</a>
+<script src="../mvp.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<script>window.Hls||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.17/hls.min.js"><\/script>')</script>
+<script>(async()=>{
+const $=(i)=>document.getElementById(i),esc=(t)=>t.replace(/[&<>"]/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),ids=['f1','f2','f3','f4'],out=$('out');
+const draw=()=>{const any=ids.some((i)=>$(i).value.trim());out.classList.toggle('ph',!any);out.innerHTML=ids.map((i,k)=>{const v=$(i).value.trim()||(any?'':$(i).placeholder);return v?`${esc(v)}${any?` <i class="u u${k+1}">${k+1}U</i>`:''}`:''}).filter(Boolean).join(' ')};
+ids.forEach((i)=>$(i).addEventListener('input',draw));draw();$('cp').onclick=(e)=>{const t=ids.map((i)=>$(i).value.trim()).filter(Boolean).join(' ');if(t)MVP.copy(e.target,t);else $('f1').focus()};
+const data=await(await fetch('data/4u.json')).json(),list=$('list');data.forEach((t,i)=>{const d=document.createElement('div');d.className='hl';d.dataset.t=t;d.innerHTML=`<span class="n">${i+1}</span><p>${esc(t).replace(/\((\d)U\)/g,'<i class="u u$1">$1U</i>')}</p>`;list.appendChild(d)});
+$('filters').onclick=(e)=>{const f=e.target.dataset.f;if(f===undefined)return;[...e.currentTarget.children].forEach((b)=>b.classList.toggle('on',b===e.target));list.querySelectorAll('.hl').forEach((d)=>d.classList.toggle('hide',!(!f||(f==='all'?[1,2,3,4].every((x)=>d.dataset.t.includes(`(${x}U)`)):d.dataset.t.includes(f)))))};
+})();</script>
 </body>
 </html>

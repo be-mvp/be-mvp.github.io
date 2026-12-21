@@ -3,53 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Библиотека MVP · гайды</title>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;800&family=Press+Start+2P&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="mvp.css">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#080808">
+<title>Библиотека MVP · бесплатные гайды</title>
+<meta name="description" content="Гайды и чек-листы: первые деньги, клиенты, продажи.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../mvp.css">
 <style>
-  .grid { display:grid; gap:14px; margin:0 6px; }
-  .item { display:flex; gap:16px; align-items:center; text-decoration:none; border:3px solid var(--line); background:var(--panel);
-          padding:16px; position:relative; transition:border-color .15s, transform .15s; }
-  .item:hover, .item:active { border-color:var(--violet); transform:translate(-2px,-2px); box-shadow:4px 4px 0 var(--violet); }
-  .slot { flex:none; width:78px; height:78px; border:3px solid var(--ink); background:#000; display:flex; align-items:center;
-          justify-content:center; font-weight:800; font-size:26px; box-shadow:0 0 0 3px #000, 0 0 0 5px var(--violet); }
-  .slot.s { font-size:19px; }
-  .item h2 { font-weight:800; font-size:18px; line-height:1.15; text-transform:uppercase; }
-  .item p { color:#a9a2b3; font-size:13.5px; line-height:1.4; margin-top:5px; }
-  .tag { display:inline-block; margin-top:9px; font-family:"Press Start 2P", monospace; font-size:8px; padding:5px 7px;
-         border:2px solid var(--violet); color:var(--violet); }
-  .tag.lock { border-color:var(--dim); color:var(--dim); }
-</style>
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px}.g{display:block;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:border-color .25s,box-shadow .25s}
+.g:hover{border-color:rgba(168,85,247,.5);box-shadow:0 14px 50px rgba(168,85,247,.14)}.g .cover{border:0;border-radius:0;margin:0;box-shadow:none}.g .who{transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-origin:50% 100%}.g:hover .who{transform:scale(1.05)}
+.gb{padding:20px 22px 24px}.gb h3{margin:8px 0;font-size:21px}.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}.two .card{margin-top:0}
+@media(max-width:700px){.grid,.two{grid-template-columns:1fr}}</style>
 </head>
 <body>
-<div class="wrap">
-  <div class="hud px"><span>БИБЛИОТЕКА <b>MVP</b></span><span>ГАЙДОВ <b>5</b> · <b>0 ₽</b></span></div>
-  <img class="logo" src="logo.png" alt="MVP">
-  <div class="dialog">
-    <h1>Всё, что я раздаю <span class="v">бесплатно</span></h1>
-    <p>Гайды, с которых я начинал сам. Открывай, сохраняй, применяй — без регистрации.</p>
-  </div>
+<div id="prog"></div>
+<header><div class="wrap wide"><a class="brand" data-bot="mvp">be <i>mvp.</i></a><nav class="nav"><a class="on" data-bot="mvp">В бота</a></nav></div></header>
+<main class="wrap wide">
+<div style="height:60px"></div><div class="eyebrow">Библиотека</div>
+<h1>Открой один. <i>Сделай сегодня.</i></h1>
+<p class="lead">Гайды, с которых удобно начать: где взять клиента, что ему сказать и как ответить, когда он говорит «дорого».</p>
+<div class="grid"><a class="g rv" style="--i:0" data-bot="svyazka"><div class="cover w-p_marina photo " data-fx="chip:клиент|исполнитель|разница твоя" data-n="9"><img class="who" src="../img/p_marina.webp" alt=""><div class="ct"><small>Гайд · Первые деньги</small><b>Связка<br><i>первых денег</i></b><span>Заработать на услуге, которую сам не делаешь</span></div><div class="lg">be <i>mvp.</i></div></div><div class="gb"><div class="eyebrow">Первые деньги</div><h3>Связка первых денег: заработать на услуге, которую сам не делаешь</h3><p class="mut">5 шагов · 5 мин</p></div></a><a class="g rv" style="--i:1" data-bot="vozrazheniya"><div class="cover w-p_sea photo " data-fx="chip:дорого|я подумаю|нет денег|нет времени|посоветуюсь" data-n="9"><img class="who" src="../img/p_sea.webp" alt=""><div class="ct"><small>Гайд · Продажи</small><b>Что ответить<br><i>на «дорого»</i></b><span>8 возражений и готовые ответы</span></div><div class="lg">be <i>mvp.</i></div></div><div class="gb"><div class="eyebrow">Продажи</div><h3>Что ответить на «дорого», «я подумаю» и «нет денег»</h3><p class="mut">8 ответов · 5 мин</p></div></a><a class="g rv" style="--i:0" data-bot="700"><div class="cover w-ig700 ig " data-fx="pin:" data-n="9"><div class="igx i700"><b>700</b><div style="--k:0;--w:100%"><span>Офлайн</span><i></i><em>442</em></div><div style="--k:1;--w:44%"><span>Онлайн</span><i></i><em>194</em></div><div style="--k:2;--w:15%"><span>Смешанные</span><i></i><em>64</em></div></div><div class="ct"><small>Гайд · Клиенты</small><b class="s">700 мест,<br><i>где сидят клиенты</i></b><span>Отметь, каких у тебя ещё нет</span></div><div class="lg">be <i>mvp.</i></div></div><div class="gb"><div class="eyebrow">Клиенты</div><h3>700 мест, где сидят клиенты: онлайн и офлайн</h3><p class="mut">700 пунктов · чек-лист</p></div></a><a class="g rv" style="--i:1" data-bot="4u"><div class="cover w-ig4u ig " data-fx="tile:1U|2U|3U|4U" data-n="9"><div class="igx i4u"><div style="--k:0"><em>1U</em><span>Польза</span></div><div style="--k:1"><em>2U</em><span>Цифры</span></div><div style="--k:2"><em>3U</em><span>Срок</span></div><div style="--k:3"><em>4U</em><span>Отличие</span></div></div><div class="ct"><small>Гайд · Заголовки</small><b class="s">100 заголовков<br><i>по формуле 4U</i></b><span>Примеры и конструктор своего</span></div><div class="lg">be <i>mvp.</i></div></div><div class="gb"><div class="eyebrow">Заголовки</div><h3>100 заголовков по формуле 4U и конструктор своего</h3><p class="mut">100 примеров · конструктор</p></div></a></div>
+<h2>И ещё два</h2>
+<div class="two"><a class="card rv" data-bot="udalenka"><div class="eyebrow">Работа</div><h3>Валютная удалёнка</h3><p class="mut">Цифры, резюме, LinkedIn. Как получать в валюте, не уезжая.</p></a>
+<a class="card rv" style="--i:1" data-bot="manager"><div class="eyebrow">Работа</div><h3>Менеджер за 7 дней</h3><p class="mut">Упаковка, отклики, собеседование.</p></a></div>
+<section class="end rv"><div class="eyebrow">Бесплатно</div><h2>Гайд говорит, что делать. <i>Урок — как.</i></h2><p>Три коротких видео: где лежат деньги, почему тебе их не отдают и что говорить на созвоне.</p><div class="btns"><a class="btn" data-bot="svyazka">▶ Смотреть уроки</a></div></section>
+</main>
+<footer><div class="wrap wide">© 2026 be mvp.<br>Instagram и Facebook принадлежат Meta, признанной в РФ экстремистской.</div></footer>
 
-  <div class="lbl">ОТКРЫТЬ НА САЙТЕ</div>
-  <div class="grid">
-    <a class="item" href="700.html"><div class="slot"><span class="v">700</span></div>
-      <div><h2>700 источников клиентов</h2><p>Онлайн и офлайн площадки. Отмечай, каких у тебя ещё нет, — это твой список на неделю.</p><span class="tag">▶ ОТКРЫТЬ</span></div></a>
-    <a class="item" href="4u.html"><div class="slot"><span class="v">4U</span></div>
-      <div><h2>100 заголовков по формуле 4U</h2><p>Польза, цифры, срок, отличие. Готовые примеры и конструктор своего заголовка.</p><span class="tag">▶ ОТКРЫТЬ</span></div></a>
-  </div>
-
-  <div class="lbl">ЗАБРАТЬ В БОТЕ</div>
-  <div class="grid">
-    <a class="item" href="svyazka.html"><div class="slot s"><span class="v">5 ШАГ</span></div>
-      <div><h2>Связка первых денег</h2><p>Услуга → исполнитель → профиль → клиенты → первая продажа.</p><span class="tag">▶ ОТКРЫТЬ</span></div></a>
-    <a class="item" data-bot="udalenka"><div class="slot"><span class="v">$</span></div>
-      <div><h2>Валютная удалёнка</h2><p>Цифры, резюме, LinkedIn. Как получать в валюте, не уезжая.</p><span class="tag lock">♥ В БОТЕ</span></div></a>
-    <a class="item" data-bot="manager"><div class="slot s"><span class="v">7 ДН</span></div>
-      <div><h2>Менеджер за 7 дней</h2><p>Упаковка, отклики, собеседование. Работа для тех, кто умеет договариваться.</p><span class="tag lock">♥ В БОТЕ</span></div></a>
-  </div>
-
-  <div class="foot">♥ <b>BE MVP.</b> MOST VALUABLE PLAYER</div>
-</div>
-<script src="mvp.js"></script>
+<script src="../mvp.js"></script>
 </body>
 </html>
