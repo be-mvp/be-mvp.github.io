@@ -132,3 +132,7 @@ i{font-style:normal}
 .w-p_friends .who{width:72%;--h:linear-gradient(90deg,transparent,#000 22%)}
 .w-p_phones .who,.w-p_hat .who,.w-p_shades .who,.w-p_kitel .who,.w-p_smena .who,.w-p_sea .who,.w-p_batumi .who,.w-p_suit .who{right:-8%}
 .photo:not(.w-p_friends) .who{--h:linear-gradient(90deg,transparent,#000 24%)}
+/* 21.12: фото внутри гайдов */
+.scene{margin:34px 0}.scene .cover{aspect-ratio:2/1;margin:0;width:100%}.scene .cover .ct{width:42%}.scene .cover .ct b{font-size:5.4cqw}.scene .cover .ct span{font-size:2.3cqw}.scene .cover .ct small{font-size:1.7cqw}
+.scene .cover .who{width:58%;object-position:50% 25%}.scene .fx{opacity:.45}.scene figcaption{font-size:11px;color:#7a7486;margin-top:7px;text-align:right}
+@media(max-width:560px){.scene{margin:28px -18px}.scene .cover{aspect-ratio:16/10}.scene .cover .ct{width:42%;left:5%}.scene .cover .ct b{font-size:6cqw}.scene .cover .ct span{font-size:3.3cqw}.scene figcaption{padding-right:18px}}
