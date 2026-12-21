@@ -136,3 +136,16 @@ i{font-style:normal}
 .scene{margin:34px 0}.scene .cover{aspect-ratio:2/1;margin:0;width:100%}.scene .cover .ct{width:42%}.scene .cover .ct b{font-size:5.4cqw}.scene .cover .ct span{font-size:2.3cqw}.scene .cover .ct small{font-size:1.7cqw}
 .scene .cover .who{width:58%;object-position:50% 25%}.scene .fx{opacity:.45}.scene figcaption{font-size:11px;color:#7a7486;margin-top:7px;text-align:right}
 @media(max-width:560px){.scene{margin:28px -18px}.scene .cover{aspect-ratio:16/10}.scene .cover .ct{width:42%;left:5%}.scene .cover .ct b{font-size:6cqw}.scene .cover .ct span{font-size:3.3cqw}.scene figcaption{padding-right:18px}}
+
+/* 21.12: живой фон — пиксельное небо, сердечки и замок MVP. Тёмный, чтобы текст читался */
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#080808 0,#0c0716 55%,#160a28 100%)}
+.sky i{position:absolute;inset:-600px 0 0;background:url(img/bg_stars1.svg) 0 0/480px 600px;opacity:.5;image-rendering:pixelated;animation:sky 90s linear infinite}
+.sky i+i{background-image:url(img/bg_stars2.svg);opacity:.75;animation:sky 48s linear infinite,twk 3s steps(2) infinite}
+.sky u{position:absolute;left:50%;bottom:0;width:max(100%,1080px);aspect-ratio:360/60;transform:translateX(-50%);background:url(img/bg_land.svg) center bottom/100% 100% no-repeat;opacity:.9}
+@keyframes sky{to{transform:translateY(600px)}}@keyframes twk{50%{opacity:.4}}
+.lite{margin-top:22px;padding:20px 22px;background:#120b1f;border:2px solid #f4efe6;box-shadow:0 0 0 4px #080808,0 0 30px rgba(168,85,247,.25)}
+.lite b{display:block;font:400 11px/1.7 var(--px);color:var(--gold2)}.lite b:before{content:"* ";color:#f4efe6}.lite p{margin-top:8px;font-size:16px;color:#d6d1dc}.lite a{display:inline-block;margin-top:10px;font-weight:700;color:var(--gold2);cursor:pointer}
+.w-p_stand .who{object-position:50% 12%!important}.w-p_hand .who{object-position:50% 40%!important}.w-p_table .who{object-position:100% 60%!important}
+/* за текстом звёзды тише, по краям ярче */
+@media(min-width:900px){.sky i{-webkit-mask:linear-gradient(90deg,#000 6%,rgba(0,0,0,.35) 18% 82%,#000 94%);mask:linear-gradient(90deg,#000 6%,rgba(0,0,0,.35) 18% 82%,#000 94%)}}
+@media(max-width:899px){.sky u{opacity:.6}.sky i{opacity:.32}.sky i+i{opacity:.5}}
