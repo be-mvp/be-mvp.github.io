@@ -3,116 +3,57 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MVP · Урок</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#080808">
+<title>Видеоуроки · MVP</title>
+<meta name="description" content="Три коротких урока: где лежат деньги, почему не платят, как продавать.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mvp.css">
 <style>
-  :root { --bg:#080808; --ink:#F4EFE6; --violet:#A855F7; --dim:#8a8494; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  html,body { background:var(--bg); color:var(--ink); font-family:Manrope, system-ui, sans-serif; }
-  body { min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:18px 14px 40px;
-         background:radial-gradient(ellipse at 50% 0%, rgba(168,85,247,.16), transparent 60%), var(--bg); }
-  .warn { font-family:"Press Start 2P", monospace; font-size:9px; line-height:1.7; letter-spacing:.5px;
-          border:2px solid var(--violet); padding:8px 12px; text-align:center; max-width:560px; }
-  .warn b { color:var(--violet); }
-  .logo { width:min(250px, 62vw); margin:14px 0 2px; filter:drop-shadow(0 0 18px rgba(168,85,247,.55)) drop-shadow(0 0 2px rgba(168,85,247,.9));
-          animation:float 4s ease-in-out infinite; }
-  @keyframes float { 50% { transform:translateY(-6px) } }
-  .step { font-family:"Press Start 2P", monospace; font-size:10px; color:var(--violet); margin-bottom:8px; }
-  .dialog { position:relative; width:100%; max-width:420px; border:4px solid var(--ink); background:#000;
-            padding:16px 16px 18px 40px; box-shadow:0 0 0 4px #000, 0 0 0 6px var(--violet); }
-  .dialog:before { content:"*"; position:absolute; left:14px; top:12px; font-family:"Press Start 2P", monospace;
-                   font-size:18px; color:var(--ink); }
-  h1 { font-weight:800; font-size:clamp(19px, 5.4vw, 26px); line-height:1.2; text-transform:uppercase; letter-spacing:.3px; }
-  h1 em { display:block; margin-top:12px; font-style:normal; font-family:"Press Start 2P", monospace;
-          font-size:clamp(15px, 4.6vw, 22px); line-height:1.4;
-          background:linear-gradient(180deg, #D8B4FE 0%, #A855F7 60%, #8B3FE0 100%);
-          -webkit-background-clip:text; background-clip:text; color:transparent;
-          filter:drop-shadow(3px 3px 0 #000); }
-  h1 em:after { content:"▮"; margin-left:6px; animation:blink 1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity:0 } }
-  .frame { position:relative; width:100%; max-width:420px; margin:20px 0 10px; border:3px solid var(--ink);
-           box-shadow:6px 6px 0 var(--violet); background:#000; aspect-ratio:9/16; }
-  video { width:100%; height:100%; object-fit:cover; display:block; }
-  .play { position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-          background:rgba(8,8,8,.55); cursor:pointer; border:0; color:var(--ink); }
-  .play span { font-family:"Press Start 2P", monospace; font-size:12px; border:3px solid var(--ink);
-               padding:16px 18px; background:var(--violet); box-shadow:4px 4px 0 var(--ink); }
-  .bar { width:100%; max-width:420px; height:10px; border:2px solid var(--ink); }
-  .bar i { display:block; height:100%; width:0; background:var(--violet); }
-  .hint { color:var(--dim); font-size:13px; margin-top:8px; text-align:center; }
-  .next { display:none; margin-top:22px; font-family:"Press Start 2P", monospace; font-size:12px; color:var(--bg);
-          background:var(--ink); padding:18px 22px; text-decoration:none; border:3px solid var(--violet);
-          box-shadow:5px 5px 0 var(--violet); text-align:center; }
-  .next.show { display:inline-block; animation:pop .4s ease-out; }
-  @keyframes pop { from { transform:scale(.85); opacity:0 } to { transform:none; opacity:1 } }
-  .soon { position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; gap:16px;
-          padding:24px; text-align:center; background:radial-gradient(ellipse at 50% 40%, rgba(168,85,247,.18), transparent 70%), #000; }
-  .soon.show { display:flex; }
-  .soon b { font-family:"Press Start 2P", monospace; font-size:14px; line-height:1.6; color:var(--violet); }
-  .soon span { font-size:15px; line-height:1.45; color:#cfc8da; max-width:280px; }
-  .foot { margin-top:28px; font-family:"Press Start 2P", monospace; font-size:8px; color:var(--dim); }
-  .foot b { color:var(--violet); }
-</style>
+.steps{display:flex;gap:10px;padding:22px 0 16px}.steps button{flex:1;background:none;border:0;text-align:left;font-size:14px;font-weight:600;color:var(--mut);cursor:pointer;min-height:44px}.steps button:disabled{opacity:.45;cursor:default}.steps i{display:block;height:3px;border-radius:3px;background:#2e2a36;margin-bottom:8px}.steps .on{color:var(--ink);opacity:1}.steps .on i,.steps .done i{background:var(--gold2)}
+.player{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 0 60px rgba(168,85,247,.16)}.player video{width:100%;height:100%;display:block;object-fit:contain}.player:fullscreen{border-radius:0}.cv{position:absolute;inset:0;z-index:2;display:none}.cv.on{display:block}.started .cv{display:none}.cv .cover{border-radius:0;margin:0;height:100%;box-shadow:none;border:0}
+.play{position:absolute;inset:0;z-index:7;border:0;background:none;cursor:pointer;display:grid;place-items:center;width:100%}.play span{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#0b0612;box-shadow:0 0 0 0 rgba(192,132,252,.5);animation:pulse 2s infinite}.player:not(.started) .play span{position:absolute;left:47%;top:79%;transform:translate(-50%,-50%)}.playing .play{opacity:0}.started:not(.playing) .play{background:rgba(8,8,8,.5)}@keyframes pulse{70%{box-shadow:0 0 0 26px rgba(192,132,252,0)}100%{box-shadow:0 0 0 0 rgba(192,132,252,0)}}
+.fs{position:absolute;right:10px;bottom:14px;z-index:8;width:44px;height:44px;border:0;border-radius:12px;background:rgba(8,8,8,.6);display:none;place-items:center;cursor:pointer}.started .fs{display:grid}.tl{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.16);z-index:8}.tl i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold2),var(--gold))}
+#title{font-size:clamp(28px,5vw,44px);margin-top:26px}@media(max-width:560px){.player{border-radius:0;margin:0 -18px}.play span{width:68px;height:68px}}</style>
 </head>
 <body>
-  <div class="warn"><b>ВНИМАНИЕ:</b> НЕ ЗАКРЫВАЙ СТРАНИЦУ — ПЕРЕМОТКИ НЕТ, НАЧНЁШЬ С НАЧАЛА</div>
-  <img class="logo" src="logo.png" alt="MVP">
-  <div class="step" id="step">УРОК 1 / 3</div>
-  <div class="dialog"><h1 id="title"></h1></div>
-  <div class="frame">
-    <video id="v" playsinline webkit-playsinline preload="metadata" disablepictureinpicture
-           controlslist="nodownload noplaybackrate noremoteplayback nofullscreen"></video>
-    <button class="play" id="play"><span>▶ СМОТРЕТЬ</span></button>
-    <div class="soon" id="soon"><b>УРОК СКОРО<br>ВЫЙДЕТ</b><span>Я его дозаписываю. Как только выложу — бот пришлёт ссылку сюда.</span></div>
-  </div>
-  <div class="bar"><i id="fill"></i></div>
-  <div class="hint" id="hint">Кнопка дальше появится, когда досмотришь</div>
-  <a class="next" id="next" href="#">ДАЛЬШЕ →</a>
-  <div class="foot">♥ <b>BE MVP.</b> MOST VALUABLE PLAYER</div>
+<div id="prog"></div>
+<header><div class="wrap wide"><a class="brand" data-bot="mvp">be <i>mvp.</i></a><nav class="nav"><a class="on" data-bot="mvp">В бота</a></nav></div></header>
+<main class="wrap">
+<div class="steps"><button data-l="1"><i></i>Урок 1</button><button data-l="2"><i></i>Урок 2</button><button data-l="3"><i></i>Урок 3</button></div>
+<div class="player" id="pl"><div class="cv" data-l="1"><div class="cover w-p_burj photo " data-fx="bill:$" data-n="15"><img class="who" src="img/p_burj.webp" alt=""><div class="ct"><small>Урок 1 · 4 минуты</small><b class="s">Где у любого<br>человека лежат<br><i>1 500 $?</i></b><span>Он сам скажет, что денег нет</span></div><div class="lg">be <i>mvp.</i></div></div></div><div class="cv" data-l="2"><div class="cover w-p_hat photo " data-fx="chip:скинь цену|потом заплачу|сделай бонусом|ты же свой" data-n="15"><img class="who" src="img/p_hat.webp" alt=""><div class="ct"><small>Урок 2 · 3 минуты</small><b>Почему<br><i>тебе не платят?</i></b><span>И при чём тут жалость к себе</span></div><div class="lg">be <i>mvp.</i></div></div></div><div class="cv" data-l="3"><div class="cover w-p_shades photo " data-fx="chip:да|да|да|да" data-n="15"><img class="who" src="img/p_shades.webp" alt=""><div class="ct"><small>Урок 3 · 5 минут</small><b class="s">Продавать —<br><i>значит соблазнять</i></b><span>Созвон до самой предоплаты</span></div><div class="lg">be <i>mvp.</i></div></div></div><video id="v" playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback"></video>
+<button class="play" id="play" aria-label="Смотреть"><span><svg viewBox="0 0 24 24" width="34" height="34"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span></button>
+<button class="fs" id="fs" aria-label="На весь экран"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><div class="tl"><i id="fill"></i></div></div>
+<h1 id="title"></h1><p class="lead" id="sub"></p>
+<div class="btns" id="after"></div>
+<p class="mut" id="hint" style="margin-top:22px"></p>
+</main>
+<footer><div class="wrap wide">© 2026 be mvp.<br>Instagram и Facebook принадлежат Meta, признанной в РФ экстремистской.</div></footer>
 
+<script src="mvp.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<script>window.Hls||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.17/hls.min.js"><\/script>')</script>
 <script>
-  // Урок без перемотки и ускорения: смотреть можно только целиком.
-  const LESSONS = {
-    1: { title: 'Инструмент, на котором я сделал <em>первые 40 000</em>', src: 'l1.mp4', next: 'Я ДОСМОТРЕЛ → УРОК 2' },
-    2: { title: 'Как назвать цену, <em>от которой не отказываются</em>', src: 'l2.mp4', next: 'Я ДОСМОТРЕЛ → УРОК 3' },
-    3: { title: '64 человека — <em>1 500 $</em>', src: 'l3.mp4', next: 'Я ДОСМОТРЕЛ → ВЕРНУТЬСЯ В БОТ' },
-  };
-  const q = new URLSearchParams(location.search);
-  const n = LESSONS[q.get('l')] ? +q.get('l') : 1;
-  const bot = (q.get('b') || '').replace(/[^A-Za-z0-9_]/g, '');
-  const L = LESSONS[n];
-  document.getElementById('step').textContent = `УРОК ${n} / 3`;
-  document.getElementById('title').innerHTML = L.title;
-  const v = document.getElementById('v'), play = document.getElementById('play'),
-        fill = document.getElementById('fill'), next = document.getElementById('next'),
-        hint = document.getElementById('hint');
-  v.src = q.get('demo') ? 'demo.mp4' : L.src;
-  next.textContent = L.next;
-  next.href = bot ? `https://t.me/${bot}?start=w${n}` : '#';
-
-  // Видео урока ещё нет на сайте — вместо чёрного экрана заглушка «урок скоро»
-  v.onerror = () => { play.style.display = 'none'; document.getElementById('soon').classList.add('show');
-                      hint.textContent = ''; document.querySelector('.bar').style.display = 'none'; };
-
-  let reached = 0, done = false;
-  play.onclick = () => { v.play(); };
-  v.onplay = () => { play.style.display = 'none'; };
-  v.onpause = () => { if (!done && !v.ended && v.currentTime < v.duration - 0.3) { play.style.display = 'flex'; play.firstChild.textContent = '▶ ПРОДОЛЖИТЬ'; } };
-  v.onclick = () => { if (!v.paused) v.pause(); };
-  v.ontimeupdate = () => {
-    if (v.currentTime > reached + 1.2) { v.currentTime = reached; return; }   // попытка перемотать вперёд
-    reached = Math.max(reached, v.currentTime);
-    if (v.duration) fill.style.width = (100 * reached / v.duration) + '%';
-  };
-  v.onseeking = () => { if (v.currentTime > reached + 1.2) v.currentTime = reached; };
-  v.onratechange = () => { if (v.playbackRate !== 1) v.playbackRate = 1; };
-  v.onended = () => {
-    done = true; fill.style.width = '100%';
-    hint.textContent = 'Досмотрел. Жми — следующий шаг в боте';
-    next.classList.add('show');
-  };
-  document.addEventListener('contextmenu', e => { if (e.target === v) e.preventDefault(); });
-</script>
+// Урок идёт без перемотки вперёд. Досмотрел — одна кнопка, следующий урок тут же. После третьего — обратно в бот.
+const L={1:{t:'Где у любого человека <i>лежат 1 500 $?</i>',s:'Три способа заработать с одного человека. И как из контактов в телефоне собрать отдел продаж.'},2:{t:'Почему <i>тебе не платят?</i>',s:'Жалость к себе, этикет и предоплата.'},3:{t:'Продавать — <i>значит соблазнять</i>',s:'Точка А, точка Б и четыре «да». Созвон до самой предоплаты.'}};
+const $=(i)=>document.getElementById(i),q=new URLSearchParams(location.search),v=$('v'),pl=$('pl'),after=$('after'),hint=$('hint');let n=1,reached=0,open=Math.max(1,Math.min(3,+q.get('l')||1));
+try{open=Math.max(open,+localStorage.getItem('mvp_lesson')||1)}catch(e){}
+const unlock=(k)=>{open=Math.max(open,k);try{localStorage.setItem('mvp_lesson',open)}catch(e){}};
+// видео лежит кусками (папка v): айфон играет сам, остальным помогает hls.js
+let hls;const load=(k)=>{const u='v/l'+k+'.m3u8';if(hls){hls.destroy();hls=null}if((window.MediaSource||!v.canPlayType('application/vnd.apple.mpegurl'))&&window.Hls&&Hls.isSupported()){hls=new Hls({startPosition:0,maxBufferLength:40});let tries=0;hls.on(Hls.Events.ERROR,(e,d)=>{if(!d.fatal)return;if(tries++<3){d.type==='mediaError'?hls.recoverMediaError():hls.startLoad()}else v.onerror()});hls.loadSource(u);hls.attachMedia(v)}else v.src=u};
+const btn=(t,h,cls)=>{const a=document.createElement(typeof h==='string'?'a':'button');a.className='btn '+(cls||'');a.textContent=t;typeof h==='string'?a.href=h:a.onclick=h;after.appendChild(a)};
+const tabs=()=>document.querySelectorAll('.steps button').forEach((b)=>{const k=+b.dataset.l;b.classList.toggle('on',k===n);b.classList.toggle('done',k<open);b.disabled=k>open});
+function show(k,go){n=k;reached=0;v.pause();pl.classList.remove('started','playing');document.querySelectorAll('.cv').forEach((c)=>c.classList.toggle('on',+c.dataset.l===k));$('title').innerHTML=L[k].t;$('sub').textContent=L[k].s;after.innerHTML='';$('fill').style.width=0;hint.textContent='Перемотки вперёд нет. Следующий урок откроется, когда досмотришь.';load(k);history.replaceState(null,'','?l='+k+(q.get('b')?'&b='+MVP.bot:''));tabs();if(go){scrollTo(0,0);v.play().catch(()=>{})}}
+document.querySelector('.steps').onclick=(e)=>{const b=e.target.closest('button');if(b&&!b.disabled)show(+b.dataset.l)};
+$('play').onclick=()=>{v.paused?v.play().catch(()=>{}):v.pause()};
+$('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():pl.requestFullscreen?pl.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})):v.webkitEnterFullscreen&&v.webkitEnterFullscreen()};
+v.onplay=()=>pl.classList.add('started','playing');v.onpause=()=>pl.classList.remove('playing');
+v.ontimeupdate=()=>{if(v.currentTime>reached+1.2){v.currentTime=reached;return}reached=Math.max(reached,v.currentTime);if(v.duration)$('fill').style.width=100*reached/v.duration+'%'};
+v.onseeking=()=>{if(v.currentTime>reached+1.2)v.currentTime=reached};v.onratechange=()=>{if(v.playbackRate!==1)v.playbackRate=1};
+v.onerror=()=>{hint.textContent='Видео не загрузилось. Проверь интернет и обнови страницу.'};
+v.onended=()=>{if(document.fullscreenElement)document.exitFullscreen();hint.textContent='';after.innerHTML='';if(n<3){unlock(n+1);tabs();btn('▶ Смотреть урок '+(n+1),()=>show(n+1,true))}else{btn('Дальше — в боте','https://t.me/'+MVP.bot+'?start=w3');btn('Гайд: ответы на «дорого»',MVP.link('vozrazheniya'),'ghost')}if(n===1)btn('Открытый канал','https://t.me/Asketzz','ghost');after.scrollIntoView({behavior:'smooth',block:'center'})};
+show(Math.min(open,+q.get('l')||1));
+document.addEventListener('contextmenu',(e)=>{if(e.target===v)e.preventDefault()});</script>
 </body>
 </html>
