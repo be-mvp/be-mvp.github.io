@@ -6,56 +6,21 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#080808">
 <title>Видеоуроки · MVP</title>
-<meta name="description" content="Три коротких урока: где лежат деньги, почему не платят, как продавать.">
+<meta name="description" content="Уроки MVP открываются в боте.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="mvp.css">
-<style>
-.steps{display:flex;gap:10px;padding:22px 0 16px}.steps button{flex:1;background:none;border:0;text-align:left;font-size:14px;font-weight:600;color:var(--mut);cursor:pointer;min-height:44px}.steps button:disabled{opacity:.45;cursor:default}.steps i{display:block;height:3px;border-radius:3px;background:#2e2a36;margin-bottom:8px}.steps .on{color:var(--ink);opacity:1}.steps .on i,.steps .done i{background:var(--gold2)}
-.player{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 0 60px rgba(168,85,247,.16)}.player video{width:100%;height:100%;display:block;object-fit:contain}.player:fullscreen{border-radius:0}.cv{position:absolute;inset:0;z-index:2;display:none}.cv.on{display:block}.started .cv{display:none}.cv .cover{border-radius:0;margin:0;height:100%;box-shadow:none;border:0}
-.play{position:absolute;inset:0;z-index:7;border:0;background:none;cursor:pointer;display:grid;place-items:center;width:100%}.play span{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#0b0612;box-shadow:0 0 0 0 rgba(192,132,252,.5);animation:pulse 2s infinite}.player:not(.started) .play span{position:absolute;left:47%;top:79%;transform:translate(-50%,-50%)}.playing .play{opacity:0}.started:not(.playing) .play{background:rgba(8,8,8,.5)}@keyframes pulse{70%{box-shadow:0 0 0 26px rgba(192,132,252,0)}100%{box-shadow:0 0 0 0 rgba(192,132,252,0)}}
-.fs{position:absolute;right:10px;bottom:14px;z-index:8;width:44px;height:44px;border:0;border-radius:12px;background:rgba(8,8,8,.6);display:none;place-items:center;cursor:pointer}.started .fs{display:grid}.tl{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.16);z-index:8}.tl i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold2),var(--gold))}
-#title{font-size:clamp(28px,5vw,44px);margin-top:26px}@media(max-width:560px){.player{border-radius:0;margin:0 -18px}.play span{width:68px;height:68px}}</style>
 </head>
 <body>
 <div class="sky" aria-hidden="true"><i></i><i></i><u></u></div>
 <div id="prog"></div>
 <header><div class="wrap wide"><a class="brand" data-bot="mvp">be <i>mvp.</i></a><nav class="nav"><a class="on" data-bot="mvp">В бота</a></nav></div></header>
-<main class="wrap">
-<div class="steps"><button data-l="1"><i></i>Урок 1</button><button data-l="2"><i></i>Урок 2</button><button data-l="3"><i></i>Урок 3</button></div>
-<div class="player" id="pl"><div class="cv" data-l="1"><div class="cover w-p_burj photo " data-fx="bill:$" data-n="15"><img class="who" src="img/p_burj.webp" alt=""><div class="ct"><small>Урок 1 · 4 минуты</small><b class="s">Где у любого<br>человека лежат<br><i>1 500 $?</i></b><span>Он сам скажет, что денег нет</span></div><div class="lg">be <i>mvp.</i></div></div></div><div class="cv" data-l="2"><div class="cover w-p_hat photo " data-fx="chip:скинь цену|потом заплачу|сделай бонусом|ты же свой" data-n="15"><img class="who" src="img/p_hat.webp" alt=""><div class="ct"><small>Урок 2 · 3 минуты</small><b>Почему<br><i>тебе не платят?</i></b><span>И при чём тут жалость к себе</span></div><div class="lg">be <i>mvp.</i></div></div></div><div class="cv" data-l="3"><div class="cover w-p_shades photo " data-fx="chip:да|да|да|да" data-n="15"><img class="who" src="img/p_shades.webp" alt=""><div class="ct"><small>Урок 3 · 5 минут</small><b class="s">Продавать —<br><i>значит соблазнять</i></b><span>Созвон до самой предоплаты</span></div><div class="lg">be <i>mvp.</i></div></div></div><video id="v" playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback"></video>
-<button class="play" id="play" aria-label="Смотреть"><span><svg viewBox="0 0 24 24" width="34" height="34"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span></button>
-<button class="fs" id="fs" aria-label="На весь экран"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><div class="tl"><i id="fill"></i></div></div>
-<h1 id="title"></h1><p class="lead" id="sub"></p>
-<div class="btns" id="after"></div>
-<p class="mut" id="hint" style="margin-top:22px"></p>
-<div class="lite rv"><b>Максимально упрощённая версия</b><p>Три урока — это вход. В закрытом канале то же самое, но целиком: с разборами и примерами.</p><a data-pay>Что в закрытом канале →</a></div>
-</main>
+<main class="wrap"><section class="end" style="margin-top:60px"><div class="eyebrow">Видеоурок</div><h1>Урок открывается <i>в боте</i></h1><p>Нажми кнопку, бот пришлёт тот урок, на котором ты остановился.</p><div class="btns"><a class="btn" id="go">Открыть в боте</a></div></section></main>
 <footer><div class="wrap wide">© 2026 be mvp.<br>Известные люди на фото не связаны с MVP.<br>Instagram и Facebook принадлежат Meta, признанной в РФ экстремистской.</div></footer>
 
 <script src="mvp.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
 <script>window.Hls||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.17/hls.min.js"><\/script>')</script>
-<script>
-// Урок идёт без перемотки вперёд. Досмотрел — одна кнопка, следующий урок тут же. После третьего — обратно в бот.
-const L={1:{t:'Где у любого человека <i>лежат 1 500 $?</i>',s:'Три способа заработать с одного человека. И как из контактов в телефоне собрать отдел продаж.'},2:{t:'Почему <i>тебе не платят?</i>',s:'Жалость к себе, этикет и предоплата.'},3:{t:'Продавать — <i>значит соблазнять</i>',s:'Точка А, точка Б и четыре «да». Созвон до самой предоплаты.'}};
-const $=(i)=>document.getElementById(i),q=new URLSearchParams(location.search),v=$('v'),pl=$('pl'),after=$('after'),hint=$('hint');let n=1,reached=0,open=Math.max(1,Math.min(3,+q.get('l')||1));
-try{open=Math.max(open,+localStorage.getItem('mvp_lesson')||1)}catch(e){}
-const unlock=(k)=>{open=Math.max(open,k);try{localStorage.setItem('mvp_lesson',open)}catch(e){}};
-// видео лежит кусками (папка v): айфон играет сам, остальным помогает hls.js
-let hls;const load=(k)=>{const u='v/l'+k+(k>1?'b':'')+'.m3u8';if(hls){hls.destroy();hls=null}if((window.MediaSource||!v.canPlayType('application/vnd.apple.mpegurl'))&&window.Hls&&Hls.isSupported()){hls=new Hls({startPosition:0,maxBufferLength:40});let tries=0;hls.on(Hls.Events.ERROR,(e,d)=>{if(!d.fatal)return;if(tries++<3){d.type==='mediaError'?hls.recoverMediaError():hls.startLoad()}else v.onerror()});hls.loadSource(u);hls.attachMedia(v)}else v.src=u};
-const btn=(t,h,cls)=>{const a=document.createElement(typeof h==='string'?'a':'button');a.className='btn '+(cls||'');a.textContent=t;typeof h==='string'?a.href=h:a.onclick=h;after.appendChild(a)};
-const tabs=()=>document.querySelectorAll('.steps button').forEach((b)=>{const k=+b.dataset.l;b.classList.toggle('on',k===n);b.classList.toggle('done',k<open);b.disabled=k>open});
-function show(k,go){n=k;reached=0;v.pause();pl.classList.remove('started','playing');document.querySelectorAll('.cv').forEach((c)=>c.classList.toggle('on',+c.dataset.l===k));$('title').innerHTML=L[k].t;$('sub').textContent=L[k].s;after.innerHTML='';$('fill').style.width=0;hint.textContent='Перемотки вперёд нет. Следующий урок откроется, когда досмотришь.';load(k);history.replaceState(null,'','?l='+k+(q.get('b')?'&b='+MVP.bot:''));tabs();if(go){scrollTo(0,0);v.play().catch(()=>{})}}
-document.querySelector('.steps').onclick=(e)=>{const b=e.target.closest('button');if(b&&!b.disabled)show(+b.dataset.l)};
-$('play').onclick=()=>{v.paused?v.play().catch(()=>{}):v.pause()};
-$('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():pl.requestFullscreen?pl.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})):v.webkitEnterFullscreen&&v.webkitEnterFullscreen()};
-v.onplay=()=>pl.classList.add('started','playing');v.onpause=()=>pl.classList.remove('playing');
-v.ontimeupdate=()=>{if(v.currentTime>reached+1.2){v.currentTime=reached;return}reached=Math.max(reached,v.currentTime);if(v.duration)$('fill').style.width=100*reached/v.duration+'%'};
-v.onseeking=()=>{if(v.currentTime>reached+1.2)v.currentTime=reached};v.onratechange=()=>{if(v.playbackRate!==1)v.playbackRate=1};
-v.onerror=()=>{hint.textContent='Видео не загрузилось. Проверь интернет и обнови страницу.'};
-v.onended=()=>{if(document.fullscreenElement)document.exitFullscreen();hint.textContent='';after.innerHTML='';if(n<3){unlock(n+1);tabs();btn('▶ Смотреть урок '+(n+1),()=>show(n+1,true))}else{btn('Дальше — в боте','https://t.me/'+MVP.bot+'?start=w3');btn('Гайд: ответы на «дорого»',MVP.link('vozrazheniya'),'ghost')}if(n===1)btn('Открытый канал','https://t.me/Asketzz','ghost');after.scrollIntoView({behavior:'smooth',block:'center'})};
-show(Math.min(open,+q.get('l')||1));
-document.addEventListener('contextmenu',(e)=>{if(e.target===v)e.preventDefault()});</script>
+<script>document.getElementById('go').href='https://t.me/'+MVP.bot+'?start=urok';</script>
 </body>
 </html>
