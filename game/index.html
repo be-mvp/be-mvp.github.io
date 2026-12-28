@@ -196,6 +196,15 @@ const PRODUCTS={
  ]}
 };
 
+// ---- текстурпак: игра берёт картинки из папки textures рядом с index.html. Нет файла: рисует сама
+// Другой набор: положи рядом папку textures_ИМЯ и открой страницу с ?t=ИМЯ
+const NAME={teen:'timur',boss:'marat',troll:'anonim',cup:'anya',gym:'ruslan',lev:'leva',gus:'eduard',meduza:'zakazchik',ezh:'grisha',sova:'vera',cherep:'stepanych',voron:'kostya'},TEX={};
+const TNAMES=[...Object.values(NAME).map(n=>'face_'+n),'walk_player',...['grisha','vera','stepanych','kostya'].map(n=>'npc_'+n),...[1,2,3,4].flatMap(i=>['room_'+i+'_closed','room_'+i+'_open']),'room_3_counter','room_5','ui_heart','ui_note','ui_cup','ui_push','ui_talk','ui_bag','ui_mercy'];
+function loadTex(){const q=new URLSearchParams(location.search).get('t'),d='textures'+(/^[\w-]+$/.test(q||'')?'_'+q:'')+'/';return Promise.race([Promise.all(TNAMES.map(n=>new Promise(k=>{const i=new Image;i.onload=()=>{TEX[n]=i;if(n==='ui_heart')document.documentElement.style.setProperty('--h','url("'+i.src+'")');k()};i.onerror=k;i.src=d+n+'.png'}))),new Promise(k=>setTimeout(k,5000))])}
+const CELL={};
+function cell(n,cols,rows,c,r,w,h){const i=TEX[n];if(!i)return null;const k=n+c+'_'+r;if(CELL[k])return CELL[k];const o=mk(w,h),x=o.getContext('2d'),a=i.width/cols,b=i.height/rows;x.imageSmoothingEnabled=false;x.drawImage(i,c*a,r*b,a,b,0,0,w,h);return CELL[k]=o}
+// лицо в бою и в уроке. Столбцы: злится, насторожен, слушает, доверяет, получил удар. Строки: обычный, моргает, говорит
+const face=(id,m,t,tk)=>cell('face_'+NAME[id],5,3,m+1,tk?2:t%26===0||t%26===9?1:0,68,76)||mono(hero(id,m,t,tk));
 // Рисуется кодом, без картинок: герои-звери 64x72, фоны 160x112
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 function pen(x){const o={
@@ -403,11 +412,11 @@ function mono(c){const w=c.width,h=c.height,s=c.getContext('2d').getImageData(0,
   D.data[k*4]=D.data[k*4+1]=D.data[k*4+2]=v?255:0;D.data[k*4+3]=255}
  x.putImageData(D,0,0);return o}
 const HEART=[[1,2,5,6],[0,1,2,3,4,5,6,7],[0,1,2,3,4,5,6,7],[0,1,2,3,4,5,6,7],[1,2,3,4,5,6],[2,3,4,5],[3,4]];
-function heartAt(x,a,b,z,c='#f00'){x.fillStyle=c;HEART.forEach((r,j)=>r.forEach(i=>x.fillRect(Math.round(a-4*z+i*z),Math.round(b-3.5*z+j*z),z,z)))}
+function heartAt(x,a,b,z,c='#f00'){if(TEX.ui_heart)return x.drawImage(TEX.ui_heart,Math.round(a-4*z),Math.round(b-3.5*z),8*z,7*z);x.fillStyle=c;HEART.forEach((r,j)=>r.forEach(i=>x.fillRect(Math.round(a-4*z+i*z),Math.round(b-3.5*z+j*z),z,z)))}
 {const c=mk(16,14);heartAt(c.getContext('2d'),8,7,2);document.documentElement.style.setProperty('--h','url('+c.toDataURL()+')')}
 // ---- маленькие герои для комнат, рисованы с нуля
 const SM={};
-function walker(dir,f){const k='p'+dir+f;if(SM[k])return SM[k];const c=mk(24,32),x=c.getContext('2d'),P=pen(x),G='#93a6cc',D='#64779f',W='#eef3ff',H='#a855f7',HD='#7a34c4',K='#14101f',Y='#ffcf3f',b=f%2?1:0,s=[0,1,0,-1][f%4];
+function walker(dir,f){const T=cell('walk_player',5,4,f,'dlru'.indexOf(dir),24,32);if(T)return T;const k='p'+dir+f;if(SM[k])return SM[k];const c=mk(24,32),x=c.getContext('2d'),P=pen(x),G='#93a6cc',D='#64779f',W='#eef3ff',H='#a855f7',HD='#7a34c4',K='#14101f',Y='#ffcf3f',b=f%2?1:0,s=[0,1,0,-1][f%4];
  if(dir==='l'||dir==='r'){P.r(2,20+b,4,3,D);P.r(1,18+b,3,3,W);P.r(9-s*2,27,4,3,K);P.r(12+s*2,27,4,3,K);P.r(5,16+b,4,8,Y);P.r(8,16+b,9,11,H);P.r(8,25+b,9,2,HD);P.r(12+s,19+b,3,5,HD);
   P.r(6,6+b,13,10,G);P.r(7,2+b,4,5,G);P.r(8,3+b,2,3,'#e8a5b4');P.r(13,3+b,3,4,D);P.r(16,10+b,6,5,W);P.r(21,10+b,1,2,K);P.r(15,8+b,2,4,K);
   if(dir==='l'){const m=mk(24,32),y=m.getContext('2d');y.translate(24,0);y.scale(-1,1);y.drawImage(c,0,0);return SM[k]=outline(m,'#000')}}
@@ -421,7 +430,7 @@ const NPC={
  sova(P,b){P.t([[6,8+b],[6,1+b],[13,6+b]],'#8f79c9');P.t([[28,8+b],[28,1+b],[21,6+b]],'#8f79c9');P.r(6,5+b,22,15,'#8f79c9');P.r(7,8+b,9,9,'#efe6ff');P.r(18,8+b,9,9,'#efe6ff');P.r(10,10+b,3,5,'#14101f');P.r(21,10+b,3,5,'#14101f');P.r(16,14+b,2,4,'#ffb03a');P.r(5,20+b,24,10,'#6a55a3');P.r(11,20+b,12,10,'#efe6ff');for(let i=0;i<3;i++)P.r(12+i*4,23+b,2,2,'#8f79c9');P.r(11,30,4,2,'#ffb03a');P.r(19,30,4,2,'#ffb03a')},
  cherep(P,b){P.e(17,24,15,8,'#4f7a5a');P.r(3,24,29,7,'#365a42');P.r(8,20,5,4,'#6b9a74');P.r(21,20,5,4,'#6b9a74');P.r(10,8+b,15,12,'#9ccf7a');P.r(12,11+b,2,4,'#14101f');P.r(21,11+b,2,4,'#14101f');P.r(14,17+b,7,1,'#365a42');P.r(6,6+b,23,2,'#dcb97f');P.r(11,1+b,13,5,'#dcb97f');P.r(11,4+b,13,2,'#a855f7')},
  voron(P,b){P.t([[14,6+b],[17,0+b],[21,6+b]],'#3b3a5c');P.r(8,5+b,18,14,'#3b3a5c');P.r(10,8+b,5,6,'#fff');P.r(19,8+b,5,6,'#fff');P.r(12,9+b,2,4,'#14101f');P.r(20,9+b,2,4,'#14101f');P.t([[12,14+b],[22,14+b],[17,21+b]],'#ffb03a');P.r(6,19+b,22,11,'#26253f');P.t([[12,20+b],[23,20+b],[17,29+b]],'#e9e4f5');P.r(16,21+b,2,6,'#ff6b8a');P.r(12,30,3,3,'#ffb03a');P.r(19,30,3,3,'#ffb03a')}};
-function small(id,b){const k=id+b;if(SM[k])return SM[k];const c=mk(36,36);NPC[id](pen(c.getContext('2d')),b);return SM[k]=outline(c,'#000')}
+function small(id,b){const T=cell('npc_'+NAME[id],2,1,b,0,36,36);if(T)return T;const k=id+b;if(SM[k])return SM[k];const c=mk(36,36);NPC[id](pen(c.getContext('2d')),b);return SM[k]=outline(c,'#000')}
 // ---- пять комнат, вид сверху. Дверь наверх открывается после урока
 const RW=220,RH=290,TOP=92;
 const wallB=(P,a,b,w,h,c,d,l)=>{P.r(a,b,w,h,c);for(let j=0;j<h;j+=8){P.r(a,b+j,w,1,d);for(let i=(j/8%2)*8;i<w;i+=16)P.r(a+i,b+j,1,Math.min(8,h-j),d)}P.r(a,b,w,2,l)};
@@ -439,7 +448,7 @@ const ROOMS=[
  {id:'door',c:['#3a3a46','#2b2b35','#6b6b7c','#caa23c','#bd9633'],cup:[60,190],obj:[],
   art(P){[34,66,154,186].forEach(a=>{P.r(a-5,20,10,76,'#8a8a9c');P.r(a-5,20,3,76,'#c9c9d8');P.r(a-8,92,16,6,'#8a8a9c')});P.r(84,14,52,80,'#1a1408');P.r(88,18,44,76,'#ffcf3f');P.r(91,21,38,73,'#a8781a');P.r(109,21,2,73,'#ffcf3f');heartAt({set fillStyle(c){this.c=c},fillRect(a,b,w,h){P.r(a,b,w,h,this.c)}},110,48,2,'#f00')}}];
 const RC={};
-function room(i,open){const k=i+'|'+open;if(RC[k])return RC[k];const R=ROOMS[i],c=mk(RW,RH),P=pen(c.getContext('2d')),[w,wd,wl,f,fd]=R.c;P.r(0,0,RW,RH,'#000');wallB(P,14,14,192,78,w,wd,wl);floorT(P,20,TOP,180,168,f,fd);P.r(14,90,6,170,wd);P.r(200,90,6,170,wd);P.r(14,258,192,5,wd);
+function room(i,open){const T=cell('room_'+(i+1)+(i<4?open?'_open':'_closed':''),1,1,0,0,RW,RH);if(T)return T;const k=i+'|'+open;if(RC[k])return RC[k];const R=ROOMS[i],c=mk(RW,RH),P=pen(c.getContext('2d')),[w,wd,wl,f,fd]=R.c;P.r(0,0,RW,RH,'#000');wallB(P,14,14,192,78,w,wd,wl);floorT(P,20,TOP,180,168,f,fd);P.r(14,90,6,170,wd);P.r(200,90,6,170,wd);P.r(14,258,192,5,wd);
  if(i<4){P.r(92,40,36,52,'#000');P.r(90,38,40,3,wl);P.r(90,38,3,54,wl);P.r(127,38,3,54,wl);if(!open)for(let q=0;q<6;q++){P.r(95+q*6,44,3,48,'#9aa');P.t([[94+q*6,44],[99+q*6,44],[96.5+q*6,38]],'#dde')}}
  R.art(P);if(i){P.r(92,258,36,32,f);P.r(88,258,4,32,wd);P.r(128,258,4,32,wd)}return RC[k]=c}
 function typer(box,s,vo,cb){clearInterval(box.T);box.innerHTML='';const a=el('span'),b=el('span',s);b.style.visibility='hidden';box.append(a,b);let k=0;const end=()=>{clearInterval(box.T);box.T=0;a.textContent=s;b.textContent='';cb&&cb()};box.end=end;
@@ -478,16 +487,16 @@ function street(at){SV.room=Math.min(4,SV.room||0);if(at)SV.pos=null;music('worl
  const R=ROOMS[r];if(R.note&&!SV.notes.includes(r)&&r<3&&!talking&&Math.hypot(X-R.note[0],Y-R.note[1])<14){SV.notes.push(r);save();inf();[659,880,1175].forEach((z,k)=>beep(z,.1,'triangle',.05,k*.07));buzz('ok');talk(['Ты поднял записку',NOTES[r]])}
  near=talking?null:things().filter(o=>Math.hypot(o.x-X,o.y-Y)<o.d).sort((a,b)=>Math.hypot(a.x-X,a.y-Y)-Math.hypot(b.x-X,b.y-Y))[0]||null;const lb=talking?'Дальше':near?near.s:'•';if(A.textContent!==lb){A.textContent=lb;A.className=lb==='•'?'':'on'}
  const [a,b]=cam();x.fillStyle='#000';x.fillRect(0,0,vw,vh);x.save();x.translate(-a,-b);x.drawImage(room(r,open()),0,0);
- if(R.note&&r<3&&!SV.notes.includes(r)){const [m,k]=R.note;x.fillStyle='#fff';x.fillRect(m-6,k-6,13,9);x.fillStyle='#000';for(let z=0;z<5;z++){x.fillRect(m-6+z,k-6+z,1,1);x.fillRect(m+6-z,k-6+z,1,1)}if((t/16|0)%3===0){x.fillStyle='#ffe600';x.fillRect(m+8,k-10,1,5);x.fillRect(m+6,k-8,5,1)}}
- if(R.cup){const [m,k]=R.cup,z=(t/10|0)%2;x.fillStyle='rgba(255,230,0,.16)';x.fillRect(m-14-z,k-22-z,28+z*2,26+z*2);x.fillStyle='#ffe600';x.fillRect(m-7,k-18,14,8);x.fillRect(m-5,k-10,10,3);x.fillRect(m-1,k-7,3,4);x.fillRect(m-5,k-3,11,3);x.fillRect(m-10,k-17,3,5);x.fillRect(m+7,k-17,3,5);x.fillStyle='#fff';x.fillRect(m-5,k-16,2,5)}
+ if(R.note&&r<3&&!SV.notes.includes(r)){const [m,k]=R.note;if(TEX.ui_note)x.drawImage(TEX.ui_note,m-8,k-12,20,18);else{x.fillStyle='#fff';x.fillRect(m-6,k-6,13,9);x.fillStyle='#000';for(let z=0;z<5;z++){x.fillRect(m-6+z,k-6+z,1,1);x.fillRect(m+6-z,k-6+z,1,1)}}if((t/16|0)%3===0){x.fillStyle='#ffe600';x.fillRect(m+8,k-10,1,5);x.fillRect(m+6,k-8,5,1)}}
+ if(R.cup){const [m,k]=R.cup,z=(t/10|0)%2;x.fillStyle='rgba(255,230,0,.16)';x.fillRect(m-14-z,k-22-z,28+z*2,26+z*2);if(TEX.ui_cup)x.drawImage(TEX.ui_cup,m-10,k-20,20,22);else{x.fillStyle='#ffe600';x.fillRect(m-7,k-18,14,8);x.fillRect(m-5,k-10,10,3);x.fillRect(m-1,k-7,3,4);x.fillRect(m-5,k-3,11,3);x.fillRect(m-10,k-17,3,5);x.fillRect(m+7,k-17,3,5);x.fillStyle='#fff';x.fillRect(m-5,k-16,2,5)}}
  const me=()=>{x.fillStyle='rgba(0,0,0,.3)';x.fillRect(Math.round(X)-8,Math.round(Y)-1,16,3);x.drawImage(walker(dir,step?1+(step/7|0)%4:0),Math.round(X)-12,Math.round(Y)-30)};
- const he=()=>{if(!R.npc)return;const [m,k]=R.npc;x.fillStyle='rgba(0,0,0,.3)';x.fillRect(m-14,k-2,28,4);x.drawImage(small(R.id,(t/26|0)%2),m-18,k-34);if(R.over)R.over(pen(x));if(!SV.done.includes(R.id)&&(t/20|0)%2){x.fillStyle='#ffe600';x.fillRect(m-1,k-48,3,7);x.fillRect(m-1,k-39,3,3)}};
+ const he=()=>{if(!R.npc)return;const [m,k]=R.npc;x.fillStyle='rgba(0,0,0,.3)';x.fillRect(m-14,k-2,28,4);x.drawImage(small(R.id,(t/26|0)%2),m-18,k-34);if(R.over)TEX.room_3_counter?x.drawImage(TEX.room_3_counter,68,132,84,32):R.over(pen(x));if(!SV.done.includes(R.id)&&(t/20|0)%2){x.fillStyle='#ffe600';x.fillRect(m-1,k-48,3,7);x.fillRect(m-1,k-39,3,3)}};
  if(R.npc&&Y<R.npc[1]){me();he()}else{he();me()}x.restore();
  if(go)fade=Math.min(1,fade+.08*d);else fade=Math.max(0,fade-.06*d);if(fade>0){x.fillStyle='rgba(0,0,0,'+fade+')';x.fillRect(0,0,vw,vh)}requestAnimationFrame(f)})(0)}
 // ---- урок
 function lesson(i){music('world');const L=LESSONS[i];let hp=3,k=0,q=L.tasks.map((t,n)=>n),ok=0;const total=L.tasks.length;const dn=new Set();
  g.innerHTML='<div id="lhud"><button id="lx" aria-label="Выйти">✕</button><div id="lbar"><i></i></div><span id="lhp"></span></div><div id="lhero"><canvas width="68" height="76"></canvas><div id="lsay"></div></div><div id="task"></div><div id="res"></div>';
- $('lx').onclick=()=>{clearInterval(tick);street()};$('lhero').onclick=()=>$('lsay').T&&$('lsay').end();let m=1,t=0;clearInterval(tick);const cx=$('lhero').firstChild.getContext('2d');const draw=()=>{t++;cx.clearRect(0,0,68,76);cx.drawImage(mono(hero(L.id,m,t,$("lsay").T&&t%4<2)),0,t%8<4?0:1)};draw();tick=setInterval(draw,110);
+ $('lx').onclick=()=>{clearInterval(tick);street()};$('lhero').onclick=()=>$('lsay').T&&$('lsay').end();let m=1,t=0;clearInterval(tick);const cx=$('lhero').firstChild.getContext('2d');const draw=()=>{t++;cx.clearRect(0,0,68,76);cx.drawImage(face(L.id,m,t,$("lsay").T&&t%4<2),0,t%8<4?0:1)};draw();tick=setInterval(draw,110);
  const say=(s,mm=1)=>{m=mm;typer($('lsay'),s,VO[L.id])},T=$('task'),Rr=$('res');
  const hud=()=>{$('lbar').firstChild.style.width=dn.size/total*100+'%';$('lhp').innerHTML='<i></i>'.repeat(hp)+'<i class="o"></i>'.repeat(3-hp)};hud();
  const nextB=(s,f,c)=>{Rr.innerHTML='';const b=B(s,f,'y');Rr.append(b);Rr.className=c||''};
@@ -526,7 +535,7 @@ $('snd').onclick=()=>{snd=!snd;$('snd').style.opacity=snd?1:.35};
 const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 const B=(t,f,c)=>{const b=el('button',t,c);b.onclick=()=>{beep(520,.07);buzz('light');f()};return b};
 function full(kids){music();clearInterval(tick);g.innerHTML='';const f=el('div');f.id='full';f.append(...kids);g.append(f)}
-const row=(l,m=()=>1)=>{const r=el('div',null,'row'+(l.length<2?' one':''));l.forEach((id,i)=>r.append(mono(hero(id,m(i),4))));return r};
+const row=(l,m=()=>1)=>{const r=el('div',null,'row'+(l.length<2?' one':''));l.forEach((id,i)=>r.append(face(id,m(i),4)));return r};
 function best(k){let s=[];try{s=JSON.parse(localStorage.mvpg||'[]');if(k&&!s.includes(k)){s.push(k);localStorage.mvpg=JSON.stringify(s)}}catch(e){}return s}
 function title(){const n=best().length,d=SV.done.length,k=[el('h1','Я КЛИЕНТ','t'),(()=>{const c=mk(48,42);heartAt(c.getContext('2d'),24,21,6);c.style.margin='6px auto';return c})(),el('p','Поговори с теми, кто уже продавал, и выучи четыре приёма. А потом за дверью тебя ждут клиенты, и они легко не сдаются')];
  if(SV.run&&PRODUCTS[SV.run.p]&&SV.run.i<4)k.push(B('Продолжить: клиент '+(SV.run.i+1)+' из 4',()=>{R=SV.run;try{ac().resume()}catch(e){}card()},'y'));
@@ -550,8 +559,8 @@ function hit(cb){lock(1);$('say').textContent='';const b=$('box');b.innerHTML=''
 if(end&&t-end>800){done=1;removeEventListener('keydown',kd);b.className='';return cb()}requestAnimationFrame(f)})(performance.now())}
 function fight(){const d=PRODUCTS[R.p].list[R.i];C={d,step:0,tr:0,push:0,turn:0,hint:0,need:d.toxic?1:d.steps.length-1,bad:0};mood=0;
 g.innerHTML='<div id="scene"><canvas width="112" height="112"></canvas><div id="say"></div></div><div id="trust"></div><div id="box"></div><div id="hud"><span>УВАЖЕНИЕ</span><div id="bar"><i></i></div><span id="hp"></span><span id="lv"></span></div><div id="btn"></div>';
-[['ДАВИТЬ',push,'push'],['ГОВОРИТЬ',acts,'talk'],['СУМКА',bag,'bag'],['ПОЩАДА',mercy,'mercy']].forEach(([t,f,k])=>{const b=el('button'),i=mk(18,17),y=i.getContext('2d');y.fillStyle='#ff8a1f';ICO[k](y);b.append(i,t);b.onclick=()=>{if(!busy){beep(420,.06);buzz('light');f()}};$('btn').append(b)});hud();
-const x=$('scene').firstChild.getContext('2d');let t=0;const draw=()=>{t++;x.setTransform(1,0,0,1,-24,0);x.fillStyle='#000';x.fillRect(0,0,160,112);const up=t%8<4?0:1,ho=C.gone?Math.min(90,(C.gone+=4)):0;x.globalAlpha=C.gone?Math.max(0,1-ho/60):1;const M=mono(hero(d.id,mood,t,talkT-->0&&t%4<2)),hx=46+(C.jolt?(t%2?-4:4):0),hy=36+ho/4;for(let j=0;j<76;j+=2)x.drawImage(M,0,j,68,2,hx+Math.round(Math.sin(t/5+j/26)*(1.6-j/60)),hy+j+(j<46?up:0),68,2);x.globalAlpha=1;if(C.jolt)C.jolt--;(C.fx=C.fx||[]).forEach(p=>{p.y-=p.v;p.l--;x.fillStyle=p.c;x.fillRect(p.x,p.y,2,2)});C.fx=C.fx.filter(p=>p.l>0)};clearInterval(tick);tick=setInterval(draw,110);draw();
+[['ДАВИТЬ',push,'push'],['ГОВОРИТЬ',acts,'talk'],['СУМКА',bag,'bag'],['ПОЩАДА',mercy,'mercy']].forEach(([t,f,k])=>{const b=el('button'),i=mk(18,17),y=i.getContext('2d');y.fillStyle='#ff8a1f';TEX['ui_'+k]?y.drawImage(TEX['ui_'+k],0,0,18,17):ICO[k](y);b.append(i,t);b.onclick=()=>{if(!busy){beep(420,.06);buzz('light');f()}};$('btn').append(b)});hud();
+const x=$('scene').firstChild.getContext('2d');let t=0;const draw=()=>{t++;x.setTransform(1,0,0,1,-24,0);x.fillStyle='#000';x.fillRect(0,0,160,112);const up=t%8<4?0:1,ho=C.gone?Math.min(90,(C.gone+=4)):0;x.globalAlpha=C.gone?Math.max(0,1-ho/60):1;const M=face(d.id,mood,t,talkT-->0&&t%4<2),hx=46+(C.jolt?(t%2?-4:4):0),hy=36+ho/4;for(let j=0;j<76;j+=2)x.drawImage(M,0,j,68,2,hx+Math.round(Math.sin(t/5+j/26)*(1.6-j/60)),hy+j+(j<46?up:0),68,2);x.globalAlpha=1;if(C.jolt)C.jolt--;(C.fx=C.fx||[]).forEach(p=>{p.y-=p.v;p.l--;x.fillStyle=p.c;x.fillRect(p.x,p.y,2,2)});C.fx=C.fx.filter(p=>p.l>0)};clearInterval(tick);tick=setInterval(draw,110);draw();
 music(d.id);run([['',d.hi]],menu)}
 const spark=(c,n=12)=>{for(let i=0;i<n;i++)C.fx.push({x:50+Math.random()*60,y:50+Math.random()*55,v:.8+Math.random()*2,l:6+Math.random()*9,c})};
 const she=()=>C.d.id==='cup',nm=()=>C.d.name.split(',')[0],ready=()=>!C.d.toxic&&C.tr>=C.need;
@@ -659,5 +668,5 @@ else if(good===4)h='Свои люди',t='Ты никого не дожимал.
 else h='Посередине',t=n('gone')?'Слабое место: вопросы. Ты предлагаешь раньше, чем узнаёшь человека':n('wrong')?'Слабое место: ты продаёшь даже тогда, когда человеку это не нужно':n('bad')?'Слабое место: уважение к себе. Ты соглашаешься на чужие условия':pressed?'Слабое место: дожим. Ты срываешься на давление, когда разговор буксует':'Слабое место: ты принимаешь страх за хамство';
 const s=best(h),u=el('ul');R.log.forEach(([a,k,f])=>{const i=el('li',a+': ');i.append(el('b',f&&FEM[k]||RES[k]));u.append(i)});const OK={sell:2,spare:2,wrong:0,push:3,gone:0,lost:3,bad:-1,mud:-1,kick:3};
 full([row(R.log.map(l=>l[3]),i=>OK[R.log[i][1]]),el('h1',h),el('p',t),u,el('p','Концовок найдено: '+s.length+' из 3','s'),B('Открыть видеоурок',()=>go('L'),'y'),B('Вступить в MVP',()=>go('buy'),'y'),B('Другие четыре клиента',()=>start(R.p==='n'?'u':'n'),'q')])}
-document.fonts.load('20px Px').then(title,title);
+Promise.all([document.fonts.load('20px Px').catch(()=>0),loadTex()]).then(title);
 </script></body></html>
