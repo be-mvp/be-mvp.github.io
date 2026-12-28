@@ -16,7 +16,7 @@
 .split{grid-column:1/-1;display:flex;margin-top:24px;border-radius:12px;overflow:hidden;font-weight:600;font-size:15px}.split div{flex:1;padding:14px 8px;background:#221c2b}.split .m{background:linear-gradient(95deg,var(--gold2),var(--gold));color:#0b0612;flex:0}.in .split .m{flex:1;transition:flex 1.2s .5s cubic-bezier(.2,.8,.2,1)}
 .r{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:14px 0;border-bottom:1px solid var(--line);position:relative}.r span{font-size:14px;color:var(--mut)}.r em{grid-row:1/3;grid-column:2;align-self:center;font:800 21px var(--serif);color:var(--gold)}.r:after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--gold2);transition:width 1.1s .3s cubic-bezier(.2,.8,.2,1)}.in .r:after{width:calc(var(--p)*1%)}
 .fun>div{display:grid;grid-template-columns:54px 90px 1fr;align-items:center;gap:8px;padding:9px 0}.fun b{font:800 28px var(--serif)}.fun span{color:var(--mut);font-size:15px}.fun i{height:14px;border-radius:9px;background:#4c3570;width:0;min-width:10px}.in.fun i{width:var(--w);transition:width 1.2s .2s cubic-bezier(.2,.8,.2,1)}.fun .m b{color:var(--gold)}.fun .m i{background:var(--gold2);box-shadow:0 0 18px var(--gold2)}
-.txt .qs{list-style:none;counter-reset:q;padding:0;margin:0}.qs li{counter-increment:q;position:relative;padding:11px 0 11px 48px!important}.qs li:before{content:counter(q);position:absolute;left:0;top:9px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(168,85,247,.5);color:var(--gold);font:800 16px var(--serif)}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:26px}.two2 b{display:block;font:800 21px var(--serif);margin-bottom:8px}.two2 p{margin:0;font-size:16px}.txt h3{margin:34px 0 12px}@media(max-width:560px){.two2{grid-template-columns:1fr}}.txt .qs{list-style:none;counter-reset:q;padding:0;margin:0}.qs li{counter-increment:q;position:relative;padding:11px 0 11px 48px!important}.qs li:before{content:counter(q);position:absolute;left:0;top:9px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(168,85,247,.5);color:var(--gold);font:800 16px var(--serif)}
 @media(max-width:560px){.flow{grid-template-columns:1fr 24px .8fr 24px 1fr}.split{font-size:13px}.r em{font-size:18px}}</style>
 </head>
 <body>
@@ -30,7 +30,7 @@
 <div class="by"><span>5 мин чтения</span><span class="pill">Для старта</span></div>
 <div class="cover w-p_marina photo " data-fx="chip:клиент|исполнитель|разница твоя" data-n="15"><img class="who" src="../img/p_marina.webp" alt=""><div class="ct"><small>Гайд · Первые деньги</small><b>Связка<br><i>первых денег</i></b><span>Заработать на услуге, которую сам не делаешь</span></div><div class="lg">be <i>mvp.</i></div></div>
 <p class="lead rv" style="margin-top:34px">Ты находишь клиента. Работу делает другой человек. Разница твоя. Нужны телефон, Telegram и 2⁠–⁠3 часа в день.</p>
-<div class="card learn rv"><div class="eyebrow">Что узнаешь</div><ul><li>Какую услугу взять первой и сколько на ней остаётся</li><li>Где за вечер найти исполнителя — с готовым объявлением</li><li>Кому писать и что, чтобы ответили</li><li>8 вопросов, после которых клиент сам называет цену</li></ul></div>
+<div class="card learn rv"><div class="eyebrow">Что узнаешь</div><ul><li>Какую услугу взять первой и сколько на ней остаётся</li><li>Где за вечер найти исполнителя — с готовым объявлением</li><li>Кому писать и что, чтобы ответили</li><li>Как продать то, что человек вроде бы и не хотел</li></ul></div>
 <div class="lite rv"><b>Максимально упрощённая версия</b><p>Здесь только то, что можно сделать сегодня. Полностью, с разборами переписок и созвонов, — в закрытом канале.</p><a data-pay>Что в закрытом канале →</a></div><div class="card toc rv"><div class="eyebrow">Содержание</div><ol><li><a href="#kak">Как это работает</a></li><li><a href="#s1">Выбери услугу</a></li><li><a href="#s2">Найди исполнителя</a></li><li><a href="#s3">Оформи профиль</a></li><li><a href="#s4">Найди клиентов</a></li><li><a href="#s5">Закрой продажу</a></li><li><a href="#s6">После оплаты</a></li></ol></div>
 <div class="txt">
 <h2 id="kak">Ты — посредник</h2>
@@ -65,22 +65,38 @@
 <figure class="scene rv"><div class="cover photo w-p_f_khaby" data-fx="pin:" data-n="7"><img class="who" loading="lazy" src="../img/p_f_khaby.webp" alt=""><div class="ct"><b>Молчит в кадре.<br><i>Но лицо показал</i></b><span>Пустой профиль молчит громче</span></div></div><figcaption>Фото: Web Summit, CC BY 4.0</figcaption></figure>
 <figure class="scene rv"><div class="cover photo w-p_table" data-fx="pin:" data-n="7"><img class="who" loading="lazy" src="../img/p_table.webp" alt=""><div class="ct"><b>Клиент<br><i>уже рядом</i></b><span>Ты просто его не спросил</span></div></div></figure>
 <h2 id="s4"><span class="no">Шаг 04</span>Найди клиентов</h2>
-<p>Пиши блогерам и экспертам, у которых есть сторис: психолог, нутрициолог, тренер, риелтор, барбер. Отвечай прямо на сторис, их читают.</p>
-<div class="msg rv">Мощно разложила про сахар 🔥
-Слушай, у тебя классная подача в сторис, а в рилсах такого нет.
-Мы монтируем рилсы для экспертов, могу скинуть пару примеров?</div>
+<p>Все сделки идут через людей. Возьми листок и запиши пять самых богатых людей, которых знаешь, и пять, кто может на тебя работать. Клиент может быть уже там.</p>
+<div class="card two2 rv"><div><b>Связи вверх</b><p>У этих людей уже есть деньги и клиенты. Продавать им в лоб бесполезно, ты им пока неинтересен. Интересуйся их делом и принеси пользу первым: нарежь ролик, скинь конкурс для их ниши, познакомь с нужным человеком. И не учи их, как правильно.</p></div><div><b>Связи вниз</b><p>Они умеют делать руками, но не умеют продавать. Дай им работу и плати вовремя. Один нормальный человек приведёт ещё пятерых.</p></div></div>
+<p>Нет никого в списке? Пиши блогерам и экспертам: психолог, тренер, риелтор, барбер. Начинай с него, а не с себя. У каждого есть эго, и это нормально. Хвали то, во что человек вложил силы, и только если правда понравилось.</p>
+<div class="msg rv">Посмотрел твой разбор про сахар, ты сложное объяснила на пальцах
+Долго готовила?</div>
+<p>Ответила, поговорили. Теперь можно и про дело:</p>
+<div class="msg rv">Слушай, а в рилсах у тебя такого нет. Я взял кусок из этого разбора и нарезал. Глянь, как тебе?</div>
 <div class="card fun rv"><div style="--w:100%"><b data-n="40">40</b><span>написал</span><i></i></div><div style="--w:22.5%"><b data-n="9">9</b><span>ответили</span><i></i></div><div style="--w:10%"><b data-n="4">4</b><span>диалога</span><i></i></div><div style="--w:2.5%" class="m"><b data-n="1">1</b><span>продажа</span><i></i></div>
 <p class="mut">Ориентир из практики, не гарантия. Считай свои цифры.</p></div>
-<div class="key rv"><b class="t">Не спамь</b>Пиши вручную, не больше 20–30 человек в день. За одинаковые массовые сообщения Instagram ограничивает аккаунт.</div>
+<div class="key rv"><b class="t">Не пропадай</b>Не купил сейчас, и ладно. Раз в месяц скинь ему что-то полезное по его делу. Он запомнит, что ты пришёл не только за деньгами.</div>
 
 <h2 id="s5"><span class="no">Шаг 05</span>Закрой продажу</h2>
 <figure class="scene rv"><div class="cover photo w-p_f_belfort" data-fx="pin:" data-n="7"><img class="who" loading="lazy" src="../img/p_f_belfort.webp" alt=""><div class="ct"><b>«Продай мне<br><i>эту ручку»</i></b><span>Не хвали ручку. Спроси, чем он пишет сейчас</span></div></div><figcaption>Фото: Tai Lopez, CC BY 3.0</figcaption></figure>
-<p>Не впаривай. Задай восемь вопросов по порядку:</p>
-<div class="card rv"><ol class="qs"><li><b>Что хочешь получить?</b> Где он сейчас и куда хочет прийти.</li><li><b>Как видишь идеальное решение?</b></li><li><b>С чем нужна помощь?</b></li><li><b>Рассказать, как это сделаем мы?</b> Отдаёшь ему его же решение.</li><li><b>Сколько, по-твоему, стоит такой результат?</b> Часто выше, чем назвал бы ты.</li><li><b>Готов начать на этой неделе?</b></li><li><b>Как посчитал, что окупится?</b></li><li><b>Как удобнее оплатить: перевод или счёт?</b></li></ol></div>
+<p>Продажа это живой разговор. Скрипта нет. Я сам много болтаю и иногда забываю, что я вообще на продаже. Но смысл один: узнать человека и показать, как твоя вещь даёт то, чего он уже хочет.</p>
+<h3>Натяжные потолки</h3>
+<div class="msg rv">— Потолки? Да мне они не нужны
+— Понял. А чем вообще живёшь, что любишь?
+— Ну, по клубам хожу. С девушками знакомлюсь
+— Тогда прикинь. Она первый раз у тебя дома, ложится, смотрит наверх. А там она сама</div>
+<p>Потолок ему как был не нужен, так и не нужен. Ему нужно, чтобы она пришла ещё раз. Вот это ты и продаёшь.</p>
+<h3>Брокколи</h3>
+<p>Скажи ребёнку «ешь, это полезно», и он отвернётся. Скажи «съешь и обгонишь старшего брата», и тарелка пустая. Брокколи та же самая.</p>
+<h3>Как вести разговор</h3>
+<div class="card rv"><ol class="qs"><li><b>Узнай его.</b> Чем занимается, что любит, чем гордится. Говори о нём, а не о себе.</li><li><b>Спрашивай «а дальше что?»</b> Хочет альбом. А дальше? Концерты. А дальше? Дом у моря. Вот теперь ты знаешь, чего он хочет.</li><li><b>Свяжи это со своей вещью.</b> Одной фразой, его же словами.</li><li><b>Скажи, что он получит и сколько это стоит.</b> И объясни, почему столько. Тарифы запиши до разговора, цену на ходу слышно.</li></ol></div>
+<h3>Стиль выбери сам</h3>
+<ul><li><b>Болтать.</b> Три часа обо всём, и он уже свой человек</li><li><b>Спрашивать.</b> Говорит он, а ты ведёшь</li><li><b>Учить.</b> За двадцать минут объясни одну вещь, которая ему поможет. Он увидит, что ты разбираешься</li><li><b>Прямо.</b> «Могу дать вот это и это. Надо?»</li></ul>
+<p>С кем-то сработает одно, с кем-то другое. Пробуй на живых людях.</p>
+<div class="key rv"><b class="t">Не всем надо продавать</b>Видишь, что твоя вещь ему не поможет, так и скажи и отпусти. Это нормально. Он запомнит и приведёт того, кому поможет.</div>
 <div class="key rv"><b class="t">Правило</b>Предоплата 50 %. Без неё не начинай. Если человек сомневается, начни с пробного пакета: три ролика.</div>
 <p>Ответил «дорого» или «я подумаю»? На это есть <a data-bot="vozrazheniya" style="color:var(--gold);text-decoration:underline">отдельный гайд</a>.</p>
 
-<figure class="scene rv"><div class="cover photo w-p_kitel" data-fx="pin:" data-n="7"><img class="who" loading="lazy" src="../img/p_kitel.webp" alt=""><div class="ct"><b>Назвал цену —<br><i>замолчи</i></b><span>Так я взял 40 000 ₽ вместо 5 000</span></div></div></figure>
+<figure class="scene rv"><div class="cover photo w-p_kitel" data-fx="pin:" data-n="7"><img class="who" loading="lazy" src="../img/p_kitel.webp" alt=""><div class="ct"><b>Не потолок.<br><i>Вечер под ним</i></b><span>Люди покупают то, чего уже хотят</span></div></div></figure>
 <h2 id="s6">После оплаты</h2>
 <ul><li>Собери чат на троих: клиент, ты, исполнитель. Его представь как члена команды</li><li>5–10 минут в день читай чат</li><li>Раз в неделю спрашивай: «Всё ок? Есть правки?»</li><li>Исполнителю плати в две части: до старта и после сдачи</li></ul>
 <p class="quote rv" style="margin-top:40px">Десять сообщений — это ещё не попытка. Попытка начинается с сорока.</p>
@@ -88,7 +104,7 @@
 <div class="btns"><a class="btn" data-pay>Войти в MVP</a><a class="btn ghost" data-bot="mvp">Продолжить в боте</a></div></section>
 </main>
 <footer><div class="wrap wide">© 2026 be mvp.<br>Известные люди на фото не связаны с MVP.<br>Instagram и Facebook принадлежат Meta, признанной в РФ экстремистской.</div></footer>
-<a class="btn stick" data-bot="mvp">▶ Смотреть 3 урока</a>
+<a class="btn stick" data-bot="mvp">▶ Смотреть видеоурок</a>
 <script src="../mvp.js"></script>
 </body>
 </html>
