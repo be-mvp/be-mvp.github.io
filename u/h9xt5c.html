@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#080808">
+<title>Видеоурок · MVP</title>
+<meta name="description" content="Видеоурок MVP">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../mvp.css">
+<style>.player{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;margin-top:26px;box-shadow:0 0 60px rgba(168,85,247,.16)}.player video{width:100%;height:100%;display:block;object-fit:contain}.player:fullscreen{border-radius:0;margin:0}.cv{position:absolute;inset:0;z-index:2}.started .cv{display:none}.cv .cover{border-radius:0;margin:0;height:100%;box-shadow:none;border:0}
+.play{position:absolute;inset:0;z-index:7;border:0;background:none;cursor:pointer;display:grid;place-items:center;width:100%}.play span{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#0b0612;animation:pulse 2s infinite}.player:not(.started) .play span{position:absolute;left:47%;top:79%;transform:translate(-50%,-50%)}.playing .play{opacity:0}.started:not(.playing) .play{background:rgba(8,8,8,.5)}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(192,132,252,.5)}70%{box-shadow:0 0 0 26px rgba(192,132,252,0)}100%{box-shadow:0 0 0 0 rgba(192,132,252,0)}}
+.fs{position:absolute;right:10px;bottom:14px;z-index:8;width:44px;height:44px;border:0;border-radius:12px;background:rgba(8,8,8,.6);display:none;place-items:center;cursor:pointer}.started .fs{display:grid}.tl{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.16);z-index:8}.tl i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold2),var(--gold))}
+#title{font-size:clamp(28px,5vw,44px);margin-top:26px}
+.lockd{display:flex;gap:16px;align-items:center}.lockd svg{flex:none}.lockd b{display:block;font:800 18px var(--serif)}.lockd p{margin:2px 0 0;color:var(--mut);font-size:15px}
+#map h2{margin-top:54px}#map .tip{color:var(--mut);font-size:14px;margin-top:10px}
+.pane{border:2px solid #f4efe6;border-radius:4px;background:#08060c;margin-top:18px;overflow:hidden}
+.det{border-top:2px solid #f4efe6;padding:18px;min-height:190px}.det b.h{display:block;font:800 19px var(--serif);margin-bottom:10px}.det dl{display:grid;gap:9px;margin:0}.det dt{font:400 9px/1.6 var(--px);color:var(--gold2)}.det dd{margin:0 0 2px;font-size:16px;line-height:1.45}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.seg button,.chk button{border:1px solid var(--line);background:#15111d;border-radius:4px;min-height:44px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer;text-align:left}.seg button.on{border-color:#f4efe6;background:#2a1a40}
+.seg em{display:inline-block;width:10px;height:10px;margin-right:8px}
+.net{display:block;width:100%;max-width:520px;margin:0 auto}.net g{cursor:pointer}.net line{stroke-width:2;stroke-dasharray:5 5;animation:dash 1s linear infinite}@keyframes dash{to{stroke-dashoffset:-10}}.net text{font:600 11px var(--sans);fill:#f4efe6;text-anchor:middle}.net .dim{opacity:.22}.net .sel rect.bx{stroke:#f4efe6;stroke-width:3}
+.add{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}.add input,.br input{width:100%;min-height:48px;border-radius:4px;border:1px solid rgba(168,85,247,.4);background:#120d1a;padding:0 14px;font-size:16px}
+.ice{position:relative;padding:20px 18px 22px;text-align:center}.ice .top{display:inline-block;background:#f4efe6;color:#0b0612;font:800 18px var(--serif);padding:14px 22px;clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}.ice .wt{height:8px;margin:0 -18px;background:repeating-linear-gradient(90deg,#c084fc 0 8px,#6d28d9 8px 16px);animation:wv 1.4s steps(2) infinite}@keyframes wv{50%{background-position:8px 0}}.ice .bot{background:linear-gradient(#3b1f5c,#160c24);clip-path:polygon(0 0,100% 0,84% 100%,16% 100%);padding:18px 13% 30px;display:grid;gap:8px}.ice .bot span{background:rgba(8,6,12,.55);padding:9px 8px;font-size:15px;line-height:1.35}
+.cash{display:flex;height:64px;margin-top:18px}.cash div{display:grid;place-items:center;font:800 15px var(--serif);color:#0b0612;min-width:0}.leg{display:grid;gap:8px;margin-top:14px;font-size:15px}.leg span{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed #3a3247;padding-bottom:7px}.leg em{display:inline-block;width:11px;height:11px;margin-right:9px}
+.do{counter-reset:d;list-style:none;padding:0;margin-top:18px;display:grid;gap:10px}.do li{counter-increment:d;position:relative;padding:14px 14px 14px 54px;background:var(--card);border:1px solid var(--line);border-radius:6px}.do li:before{content:counter(d);position:absolute;left:18px;top:17px;font:400 15px var(--px);color:var(--gold2)}
+.buy{display:grid;grid-template-columns:repeat(5,1fr);padding:22px 6px 16px;position:relative}.buy:before{content:"";position:absolute;left:10%;right:10%;top:43px;height:4px;background:#2e2a36}.buy:after{content:"";position:absolute;left:10%;top:43px;height:4px;width:calc(20%*var(--p,0));background:var(--gold);transition:width .4s steps(8)}.buy button{position:relative;z-index:1;border:0;background:none;cursor:pointer;display:grid;justify-items:center;gap:10px;padding:0;font-size:clamp(10.5px,2.9vw,14px);font-weight:600;color:var(--mut)}.buy i{width:46px;height:46px;display:grid;place-items:center;background:#15111d;border:2px solid #4a4158;font:400 14px var(--px)}.buy .was i{border-color:var(--gold);background:#3b1f5c}.buy .on{color:#fff}.buy .on i{background:var(--gold);border-color:#f4efe6;color:#0b0612}
+.sci{display:grid;gap:14px;margin-top:18px}.sci .card{margin:0;border-radius:6px}.sci small{display:block;color:#7f788c;font-size:12px;margin-top:12px}.bar{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;margin-top:10px;font-size:14px}.bar b{font:800 20px var(--serif)}.bar i{display:block;height:16px;background:var(--gold);width:var(--w)}.bar.lo i{background:#5b5268}.bar span{grid-column:2;color:var(--mut);margin-top:-6px}
+.pipe{padding:18px}.pipe .ln{position:relative;height:52px;border:3px solid #f4efe6;background:#0b0711;overflow:hidden}.pipe .ln i{position:absolute;inset:0;width:var(--f);background:repeating-linear-gradient(90deg,#a855f7 0 14px,#9333ea 14px 28px);transition:width .6s steps(12);animation:fl .7s linear infinite}@keyframes fl{to{background-position:28px 0}}.pipe .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:8px}
+.hole{width:100%;display:block;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:15px 18px;cursor:pointer;font-weight:700;font-size:16px;position:relative;padding-right:48px}.hole:after{content:"";position:absolute;right:18px;top:19px;width:14px;height:14px;border:2px solid #f43f5e;background:#08060c}.hole.fx1:after{background:var(--gold2);border-color:var(--gold2)}.hd{display:none;padding:0 18px 16px}.hd.op{display:block}.hd p{margin:0 0 8px;font-size:15.5px}.hd p b{color:var(--gold2)}
+.chk{display:grid;gap:8px;margin-top:16px}.chk button{padding-left:46px;position:relative}.chk button:before{content:"";position:absolute;left:14px;top:50%;width:18px;height:16px;margin-top:-8px;background:var(--heart) center/contain no-repeat;filter:grayscale(1) brightness(.6)}.chk .on{border-color:var(--gold);background:#241636}.chk .on:before{filter:none}
+.rt{position:relative;padding:8px 0}.rt:before{content:"";position:absolute;left:33px;top:26px;bottom:26px;width:4px;background:repeating-linear-gradient(#6d28d9 0 8px,transparent 8px 14px)}.sp{position:relative}.sp>button{width:100%;display:grid;grid-template-columns:36px 1fr;gap:16px;align-items:center;text-align:left;background:none;border:0;padding:11px 16px 11px 17px;cursor:pointer}.sp em{width:36px;height:36px;display:grid;place-items:center;background:#15111d;border:2px solid #6d28d9;font:400 10px var(--px);position:relative;z-index:1}.sp b{font:800 17px var(--serif);display:block}.sp small{color:var(--mut);font-size:14px}.sp.op em{background:var(--gold);color:#0b0612;border-color:#f4efe6}.sp .in{display:none;padding:2px 18px 16px 69px;font-size:15.5px}.sp.op .in{display:block}.sp .say{background:#1d1330;padding:10px 13px;margin-top:9px;border-left:3px solid var(--gold2);white-space:pre-line}
+.fnl{display:grid;gap:5px;justify-items:center;margin-top:18px}.fnl div{height:48px;display:flex;align-items:center;justify-content:center;gap:10px;background:#3b1f5c;font-size:14px;width:var(--w);min-width:150px}.fnl div:last-of-type{background:var(--gold);color:#0b0612;font-weight:700}.fnl b{font:800 21px var(--serif)}
+.br{display:grid;gap:12px}.br label{font-size:14px;color:var(--mut);display:grid;gap:6px}.br .out{border:2px solid #f4efe6;padding:15px;margin-top:4px;font-size:16.5px}
+.lib{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.lib a{position:relative;min-height:148px;padding:16px;border:2px solid rgba(168,85,247,.45);border-radius:6px;background:radial-gradient(90% 90% at 100% 100%,rgba(124,58,237,.42),transparent 65%),#110c19;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}.lib a:first-child{grid-column:1/-1;min-height:150px}.lib a:first-child b{font-size:clamp(20px,5vw,27px)}.lib small{font:400 8.5px/1.6 var(--px);color:var(--gold2)}.lib b{font:800 17px/1.2 var(--serif)}
+@media(max-width:560px){.player{border-radius:0;margin:0 -18px}.play span{width:68px;height:68px}}
+@media(min-width:720px){.lib{grid-template-columns:repeat(3,1fr)}.sci{grid-template-columns:1fr 1fr}.add{grid-template-columns:1fr auto}}
+.net text{paint-order:stroke;stroke:#08060c;stroke-width:5px;stroke-linejoin:round}.net rect+text{stroke-width:0}.net g text{stroke-width:5px}.pane+p,.fnl+p,.sci+p{margin-top:16px}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i></i><i></i><u></u></div>
+<div id="prog"></div>
+<header><div class="wrap wide"><a class="brand" data-bot="mvp">be <i>mvp.</i></a><nav class="nav"><a class="on" data-bot="mvp">В бота</a></nav></div></header>
+<main class="wrap">
+<div class="player" id="pl"><div class="cv"><div class="cover w-p_shades photo " data-fx="chip:да|да|да|да" data-n="15"><img class="who" src="../img/p_shades.webp" alt=""><div class="ct"><small>Видеоурок · 5 минут</small><b class="s">Продавать —<br><i>значит соблазнять</i></b><span>Созвон до самой предоплаты</span></div><div class="lg">be <i>mvp.</i></div></div></div><video id="v" playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback"></video>
+<button class="play" id="play" aria-label="Смотреть"><span><svg viewBox="0 0 24 24" width="34" height="34"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span></button>
+<button class="fs" id="fs" aria-label="На весь экран"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><div class="tl"><i id="fill"></i></div></div>
+<h1 id="title">Продавать — <i>значит соблазнять</i></h1><p class="lead">Точка А, точка Б и четыре «да». Созвон до самой предоплаты.</p>
+<p class="mut" id="hint" style="margin-top:18px">Перемотки нет. Закроешь страницу, продолжишь с того же места.</p>
+<div class="card lockd" id="lock"><svg width="34" height="38" viewBox="0 0 9 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="#a855f7" d="M2 0h5v1H2zM1 1h1v3H1zM7 1h1v3H7zM0 4h9v6H0z"/><path fill="#0b0612" d="M4 6h1v2H4z"/></svg><div><b>Карта урока закрыта</b><p>Досмотри до конца, и она откроется прямо здесь.</p></div></div>
+<div id="after" class="hide" style="scroll-margin-top:80px"><div class="key"><b class="t">Урок пройден</b>Ниже карта: всё из видео коротко и на картинках. Продолжение ждёт тебя в боте.</div><div class="btns"><a class="btn" data-go>Дальше в боте</a></div><div id="map"></div><div class="btns"><a class="btn" data-go>Дальше в боте</a></div></div>
+<template id="mt">
+<h2>Карта: как человек доходит до оплаты</h2>
+<p>Одиннадцать остановок. На каждой видно, что он думает, что делаешь ты и что можно сказать. Фразы для примера, говори своими словами.</p>
+<div class="pane rt"></div>
+<h2>Сколько людей доходит</h2>
+<div class="fnl"><div style="--w:100%"><b>40</b> написал</div><div style="--w:74%"><b>9</b> ответили</div><div style="--w:55%"><b>4</b> поговорили</div><div style="--w:42%"><b>1</b> купил</div></div>
+<p class="tip">Ориентир из практики, не обещание. Отказ тут обычное дело: тридцать девять человек не купят, и с тобой всё в порядке.</p>
+<h2>Построй мост из А в Б</h2>
+<p>Возьми живого человека и впиши его словами.</p>
+<div class="card br"><label>Где он сейчас<input id="ia" maxlength="90" placeholder="снимает ролики, их никто не смотрит"></label><label>Куда хочет<input id="ib" maxlength="90" placeholder="вести блог и жить у моря"></label><label>Что мешает<input id="ic" maxlength="90" placeholder="не знает, о чём снимать"></label><div class="out" aria-live="polite"></div></div>
+<p>Ответил «дорого» или «я подумаю»? На это есть <a data-bot="vozrazheniya" style="color:var(--gold2);text-decoration:underline">отдельный гайд</a>.</p>
+<h2>Что дальше лежит в закрытом канале</h2>
+<p>Там мы разобрали воронку целиком и то, как зарабатывать от 1 000 $ на блоге, где всего сто человек. И ещё куча гайдов:</p>
+<div class="lib"><a data-pay><small>ВОРОНКА</small><b>Как зарабатывать от 1 000 $ на блоге в 100 человек</b></a><a data-pay><small>ТЕКСТЫ</small><b>Гайд по копирайтингу</b></a><a data-pay><small>СТРАТЕГИЯ</small><b>Как думать на 8 ходов вперёд</b></a><a data-pay><small>ГОЛОВА</small><b>Как работать со своим подсознанием</b></a><a data-pay><small>СТРАХ</small><b>Как избавиться от синдрома самозванца</b></a><a data-pay><small>ПРОДУКТ</small><b>Как придумать свой продукт</b></a></div>
+<p class="tip">Заработок зависит от тебя. Гайды показывают, как это делать, а не обещают сумму.</p>
+<div class="btns"><a class="btn" data-pay>Войти в MVP</a></div>
+</template>
+<div class="lite rv"><b>Максимально упрощённая версия</b><p>В закрытом канале то же самое, но целиком: с разборами и примерами.</p><a data-pay>Что в закрытом канале →</a></div>
+</main>
+<footer><div class="wrap wide">© 2026 be mvp.<br>Известные люди на фото не связаны с MVP.<br>Instagram и Facebook принадлежат Meta, признанной в РФ экстремистской.</div></footer>
+
+<script src="../mvp.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+<script>window.Hls||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.17/hls.min.js"><\/script>')</script>
+<script>const LES={n:3,id:'h9xt5c',v:'l3b'};
+// Урок открывается только по ссылке из бота. Перемотки нет. Досмотрел: открылась карта урока, дальше только в бот.
+const $=(i)=>document.getElementById(i),v=$('v'),pl=$('pl'),hint=$('hint'),KEY='mvp_u_'+LES.id;
+const mem=(k,x)=>{try{if(x===undefined)return localStorage.getItem(KEY+k);localStorage.setItem(KEY+k,x)}catch(e){return null}};
+let reached=Math.max(0,+mem('p')||0),lastT=0,saved=reached,done=mem('d')==='1';
+const src='../v/'+LES.v+'.m3u8';
+if((window.MediaSource||!v.canPlayType('application/vnd.apple.mpegurl'))&&window.Hls&&Hls.isSupported()){const h=new Hls({startPosition:reached,maxBufferLength:40});let tries=0;h.on(Hls.Events.ERROR,(e,d)=>{if(!d.fatal)return;if(tries++<3){d.type==='mediaError'?h.recoverMediaError():h.startLoad()}else v.onerror()});h.loadSource(src);h.attachMedia(v)}else v.src=src;
+v.onloadedmetadata=()=>{if(done||reached>v.duration-1)reached=done?0:Math.max(0,v.duration-5);if(reached>1&&Math.abs(v.currentTime-reached)>1)v.currentTime=reached;$('fill').style.width=100*reached/v.duration+'%'};
+$('play').onclick=()=>{v.paused?v.play().catch(()=>{}):v.pause()};
+$('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():pl.requestFullscreen?pl.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})):v.webkitEnterFullscreen&&v.webkitEnterFullscreen()};
+v.onplay=()=>{lastT=performance.now();pl.classList.add('started','playing')};v.onpause=()=>pl.classList.remove('playing');
+// вперёд можно уйти ровно настолько, сколько прошло времени: свёрнутый телефон не откидывает назад, а перемотка не работает
+const lim=()=>reached+1.2+(v.paused?0:(performance.now()-lastT)/1000);
+v.ontimeupdate=()=>{if(v.seeking)return;if(v.currentTime>lim()){v.currentTime=reached;return}reached=Math.max(reached,v.currentTime);lastT=performance.now();if(reached-saved>4){saved=reached;mem('p',reached.toFixed(1))}if(v.duration)$('fill').style.width=100*reached/v.duration+'%'};
+v.onseeking=()=>{if(v.currentTime>lim())v.currentTime=reached};v.onratechange=()=>{if(v.playbackRate!==1)v.playbackRate=1};
+v.onerror=()=>{hint.textContent='Видео не загрузилось. Проверь интернет и обнови страницу.'};
+v.onended=()=>{if(v.duration&&reached<v.duration-3){v.currentTime=reached;return}if(document.fullscreenElement)document.exitFullscreen();if(v.webkitDisplayingFullscreen)v.webkitExitFullscreen();mem('d','1');mem('p','0');open(true)};
+document.addEventListener('contextmenu',(e)=>{if(e.target===v)e.preventDefault()});
+function open(go){done=true;hint.textContent='';$('lock').classList.add('hide');$('after').classList.remove('hide');const m=$('map');if(!m.childElementCount){m.append($('mt').content.cloneNode(true));m.querySelectorAll('[data-go]').forEach(a=>a.href=GO);m.querySelectorAll('[data-pay]').forEach(a=>{a.href='https://t.me/tribute/app?startapp=s1fF6';a.target='_blank';a.rel='noopener'});m.querySelectorAll('[data-bot]').forEach(a=>a.href=MVP.link(a.dataset.bot));MAPS[LES.n](m)}if(go)$('after').scrollIntoView({behavior:'smooth',block:'start'})}
+const GO='https://t.me/'+MVP.bot+'?start=w'+LES.n;document.querySelectorAll('[data-go]').forEach(a=>a.href=GO);
+const el=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild},esc=(s)=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+const one=(q,f)=>q.forEach((b,i)=>b.onclick=()=>{q.forEach(x=>x.classList.toggle('on',x===b));f(i,b)});
+
+const MAPS={
+1(m){
+ const R={pay:['Заплатит сам','#a855f7'],who:['Познакомит','#f4efe6'],job:['Сработает на тебя','#fb7185']};
+ const EX=[
+ ['Друг с универа','pay','«У меня денег нет вообще»','Копит на новый телефон. Значит, деньги у него бывают, просто идут в телефон','Узнай, чего он хочет сильнее телефона. Дорого сразу, раздели на части'],
+ ['Сестра в IT','who','Работает на работе, ей твоё не надо','Знает тех, кто делает сайты','Попроси один контакт. Так я нашёл девочку, которая делала сайты'],
+ ['Болтливый друг','job','Со всеми дружит, ничего не зарабатывает','Он уже умеет главное: люди с ним говорят','Дай ему процент с каждой продажи'],
+ ['Тренер из зала','pay','Сидит на проценте от зала','Ему нужны свои клиенты, и за них он готов платить','Предложи то, что приведёт ему людей'],
+ ['Петя','who','Ему ничего не нужно','У Пети есть Вася, у Васи есть Виктор. А Виктору как раз нужно','Спроси: «Кому из твоих это сейчас надо?»'],
+ ['Знакомая с сайтом','job','Сделала один сайт для диплома','Умеет делать и не умеет продавать. Берёт копейки','Ты находишь клиента, она делает']];
+ const OWN={pay:['Чего он хочет прямо сейчас? Пока не знаешь, не продавай','Напиши и спроси, как дела. Потом: «а дальше что?»'],who:['У него тоже сотни контактов. Кто-то из них ищет то, что ты продаёшь','Спроси: «Кому из твоих это сейчас надо?»'],job:['Что он умеет делать лучше тебя?','Предложи одну задачу и процент. Договоритесь о деньгах сразу']};
+ let own=[];try{own=JSON.parse(mem('c')||'[]')}catch(e){}
+ let list=own.length?own:EX,sel=0,flt='',road='pay';const net=m.querySelector('.net'),det=m.querySelector('.det');
+ const draw=()=>{const N=list.length;let L='',G='';list.forEach((c,i)=>{const a=-Math.PI/2+i*2*Math.PI/N+(N%2?0:Math.PI/N),x=180+118*Math.cos(a),y=175+128*Math.sin(a),k=R[c[1]][1],cl=(flt&&flt!==c[1]?'dim ':'')+(i===sel?'sel':'');
+  L+=`<line x1="180" y1="175" x2="${x}" y2="${y}" stroke="${k}" class="${cl}"/>`;
+  G+=`<g data-i="${i}" class="${cl}" role="button" tabindex="0"><rect x="${x-56}" y="${y-30}" width="112" height="60" fill="transparent"/><rect class="bx" x="${x-17}" y="${y-24}" width="34" height="34" fill="#15111d" stroke="${k}" stroke-width="2"/><path transform="translate(${x-10},${y-18})" fill="${k}" d="M6 0h8v8H6zM2 11h16v10H2z"/><text x="${x}" y="${y+26}">${esc(c[0].length>17?c[0].slice(0,16)+'…':c[0])}</text></g>`});
+  net.innerHTML=L+`<rect x="152" y="152" width="56" height="46" fill="#a855f7" stroke="#f4efe6" stroke-width="3"/><text x="180" y="181" style="font:400 13px var(--px);fill:#0b0612">ТЫ</text>`+G;
+  net.querySelectorAll('g').forEach(g=>{const f=()=>{sel=+g.dataset.i;draw()};g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter')f()}});
+  const c=list[sel],w=OWN[c[1]];det.innerHTML=`<b class="h">${esc(c[0])} <span style="color:${R[c[1]][1]};font-size:14px">${R[c[1]][0].toLowerCase()}</span></b><dl>`+(list===EX?`<dt>КАЖЕТСЯ</dt><dd>${c[2]}</dd><dt>НА САМОМ ДЕЛЕ</dt><dd>${c[3]}</dd><dt>ЧТО ДЕЛАТЬ</dt><dd>${c[4]}</dd>`:`<dt>ПОДУМАЙ</dt><dd>${w[0]}</dd><dt>ЧТО ДЕЛАТЬ</dt><dd>${w[1]}</dd>`)+'</dl>'};
+ const f=m.querySelector('.flt');Object.keys(R).forEach(k=>{const b=el(`<button><em style="background:${R[k][1]}"></em>${R[k][0]}</button>`);b.onclick=()=>{flt=flt===k?'':k;f.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b&&!!flt));const i=list.findIndex(c=>c[1]===flt);if(i>=0)sel=i;draw()};f.append(b)});
+ const r=m.querySelector('.road');Object.keys(R).forEach((k,i)=>r.append(el(`<button${i?'':' class="on"'}><em style="background:${R[k][1]}"></em>${R[k][0]}</button>`)));one([...r.children],i=>road=Object.keys(R)[i]);
+ const inp=m.querySelector('#nm'),st=m.querySelector('#ownhint'),clr=m.querySelector('#clr'),upd=()=>{clr.classList.toggle('hide',!own.length);st.textContent=own.length>=8?'Восемь есть. Этого хватит на неделю разговоров.':own.length?'На карте уже твои люди: '+own.length+'. Видно их только на этом телефоне.':'Впиши первого, и на карте вместо примера появятся твои люди.'};
+ m.querySelector('#addb').onclick=()=>{const t=inp.value.trim();if(!t){inp.focus();return}if(own.length>=8)return;own.push([t.slice(0,40),road]);mem('c',JSON.stringify(own));list=own;sel=own.length-1;flt='';f.querySelectorAll('button').forEach(x=>x.classList.remove('on'));inp.value='';upd();draw();net.scrollIntoView({behavior:'smooth',block:'center'})};
+ inp.onkeydown=e=>{if(e.key==='Enter')m.querySelector('#addb').click()};clr.onclick=()=>{own=[];mem('c','[]');list=EX;sel=0;upd();draw()};upd();draw()},
+2(m){
+ const S=[['Увидел','«О, это кто?»','Он решает, смотреть ли на тебя дальше. Пустой профиль и «привет, есть минутка?» он пролистывает'],
+ ['Почувствовал','«С ним приятно»','Первым включается чувство. Если рядом с тобой напряжно, до цены дело не дойдёт'],
+ ['Захотел','«Хочу себе так же»','Он представил себя после покупки. Не твою услугу, а свою жизнь с ней'],
+ ['Объяснил себе','«Это мне для работы»','Теперь подключается неокортекс, та часть мозга, где логика. Он ищет причину, почему это разумно. Помоги ему: срок, цена, что входит'],
+ ['Заплатил','«Всё, беру»','Цена меньше того, что он уже почувствовал. Поэтому и отдал деньги']];
+ const b=m.querySelector('.buy'),d=m.querySelector('.det');S.forEach((s,i)=>b.append(el(`<button><i>${i+1}</i>${s[0]}</button>`)));const q=[...b.children],set=i=>{b.style.setProperty('--p',i);q.forEach((x,j)=>{x.classList.toggle('on',i===j);x.classList.toggle('was',j<i)});d.innerHTML=`<b class="h">${S[i][0]}</b><dl><dt>В ГОЛОВЕ</dt><dd>${S[i][1]}</dd><dt>ЧТО ПРОИСХОДИТ</dt><dd>${S[i][2]}</dd></dl>`};q.forEach((x,i)=>x.onclick=()=>set(i));set(0);
+ const H=[['Жалеешь себя','Сам срезал цену, пока он ещё молчал. «Он же знакомый»','Он видит, что ты сам в свою цену не веришь','Назови цену, в которую веришь, и скажи, что в неё входит. Не хватает денег, раздели на части, а не режь'],
+ ['Работаешь без предоплаты','Договорился на 500 $, начал делать, получил в несколько раз меньше. Это было у меня','Пока он не заплатил, для него ничего не началось','Сначала предоплата, потом работа. Со знакомыми тоже'],
+ ['Заваливаешь подарками','Бонус, ещё бонус, скидка. Он ничего из этого не просил','Раз отдаёт даром, значит, столько и стоит','Дай одну полезную вещь, и чтобы она была ему нужна'],
+ ['Не держишь слово','Сказал «вечером», прислал через три дня и нашёл причину','Если он опаздывает сейчас, что будет после оплаты?','Называй срок, в который точно успеешь. Опаздываешь, напиши первым'],
+ ['Говоришь о себе','Какой ты, что умеешь, сколько стоишь. Про него ни одного вопроса','Он так и не понял, зачем ему это','Узнай, чем он живёт и чего хочет. Потом показывай, при чём тут ты']];
+ const w=m.querySelector('#holes'),ln=m.querySelector('.ln'),cn=m.querySelector('#hc');const fixd=new Set();const up=()=>{ln.style.setProperty('--f',(12+fixd.size*17.6)+'%');cn.textContent=fixd.size===5?'Все дыры закрыты':'Закрыто дыр: '+fixd.size+' из 5'};
+ H.forEach((h,i)=>{const t=el(`<button class="hole" aria-expanded="false">${h[0]}</button>`),p=el(`<div class="hd"><p><b>Ты:</b> ${h[1]}</p><p><b>Он думает:</b> ${h[2]}</p><p><b>Как закрыть:</b> ${h[3]}</p></div>`);t.onclick=()=>{const o=p.classList.toggle('op');t.setAttribute('aria-expanded',o);fixd.add(i);t.classList.add('fx1');up()};w.append(t,p)});up();
+ const c=[...m.querySelectorAll('.chk button')],o=m.querySelector('#cr');c.forEach(x=>{x.setAttribute('aria-pressed','false');x.onclick=()=>{x.setAttribute('aria-pressed',x.classList.toggle('on'));const k=c.filter(y=>y.classList.contains('on')).length;o.textContent=k===5?'Я бы тебе заплатил. Осталось научиться продавать.':k>2?'Уже неплохо. То, что не отметил, и есть причина, почему платят не всегда.':'Честно. Начни с одного пункта, с самого верхнего пустого.'}})},
+3(m){
+ const S=[['Незнакомец','«Кто это вообще?»','Он в твоих контактах, у друга или в сторис. Пока он для тебя тоже никто.',''],
+ ['Ответил','«Ладно, вроде нормальный»','Говори о нём. Заметь то, во что он вложил силы.','Посмотрел твой разбор. Долго готовил?'],
+ ['Звонок','«Ну посмотрим»','Сначала стань своим. Болтай, шути, слушай. Стиль твой, скрипта нет.','Расскажи, чем вообще живёшь сейчас?'],
+ ['Точка А','«Меня слушают»','Где он сейчас. Что есть, что бесит, что уже пробовал.','И давно так?'],
+ ['Точка Б','«Блин, вот бы так»','Куда хочет. Спрашивай, пока он сам не увидит картинку.','Хорошо, ты уже в Швейцарии. Чем занимаешься утром?'],
+ ['Что мешает','«Вот из-за этого и стою»','Он сам называет причину. Ты её не придумываешь.','А что сейчас не даёт?'],
+ ['Четыре «да»','«Интересно»','Маленькие согласия ведут к большому. После каждого «да» отвечай на его вопрос, а не гони дальше.','1. Интересно, как это решить?\n2. А как это будет именно у тебя?\n3. Рассказать, что я предлагаю?\n4. Начинаем?'],
+ ['Цена','«Сколько?»','Назови и объясни, за что она. Можно частями.','Месяц стоит столько. Туда входит вот это, и вот к чему ты придёшь'],
+ ['Сомнение','«Я подумаю»','Вернись к точке Б и узнай, что смущает. Видишь, что ему это правда не нужно, отпусти.','А что именно хочешь обдумать?'],
+ ['Предоплата','«Всё, начинаем»','Бери на звонке, пока вы на одной волне. Потом сразу первый шаг, чтобы он увидел движение.','Как удобнее, переводом или по счёту?'],
+ ['Привёл друга','«Слушай, есть один человек»','Сделал хорошо, спроси, кому ещё это надо. И карта начинается сначала, только теперь тебя уже знают.','Кому из твоих это тоже поможет?']];
+ const r=m.querySelector('.rt');S.forEach((s,i)=>{const d=el(`<div class="sp"><button aria-expanded="false"><em>${i+1}</em><span><b>${s[0]}</b><small>${s[1]}</small></span></button><div class="in">${s[2]}${s[3]?`<div class="say">${s[3]}</div>`:''}</div></div>`);d.firstChild.onclick=()=>{const o=!d.classList.contains('op');r.querySelectorAll('.sp').forEach(x=>{x.classList.remove('op');x.firstChild.setAttribute('aria-expanded',false)});d.classList.toggle('op',o);d.firstChild.setAttribute('aria-expanded',o)};r.append(d)});r.children[0].classList.add('op');r.children[0].firstChild.setAttribute('aria-expanded',true);
+ const I=['ia','ib','ic'].map(k=>m.querySelector('#'+k)),o=m.querySelector('.out'),f=()=>{const [a,b,c]=I.map(x=>esc(x.value.trim()||x.placeholder));o.innerHTML=`«Смотри, сейчас у тебя так: <b>${a}</b>. А хочешь: <b>${b}</b>. Мешает одно: <b>${c}</b>. Давай уберём это вместе. Рассказать как?»`};I.forEach(x=>x.oninput=f);f()}
+};
+if(done)open(false);
+</script>
+</body>
+</html>
