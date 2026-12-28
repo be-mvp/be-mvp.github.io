@@ -1,0 +1,328 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Я клиент</title><script src="https://telegram.org/js/telegram-web-app.js"></script><style>
+@font-face{font-family:Px;src:url(data:font/woff;base64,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) format('woff')}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;background:#080808;overflow:hidden;overscroll-behavior:none}
+body{font:16px/1.32 Px,monospace;color:#f4efe6;display:flex;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#g{width:100%;max-width:460px;height:100%;display:flex;flex-direction:column;padding:0 0 max(8px,env(safe-area-inset-bottom))}
+canvas{image-rendering:pixelated;display:block}
+#scene{flex:1;min-height:0;position:relative;overflow:hidden}#scene>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+#scene.shake{animation:sh .28s steps(4)}@keyframes sh{25%{transform:translate(-8px,3px)}50%{transform:translate(8px,-3px)}75%{transform:translate(-5px,2px)}}
+#say{position:absolute;left:44px;right:12px;top:10px;background:#f4efe6;color:#140a20;padding:8px 11px;font-size:15px;line-height:1.25;box-shadow:0 4px 0 #a855f7}#say:empty{display:none}
+#say:after{content:"";position:absolute;left:46%;bottom:-13px;width:10px;height:10px;background:#f4efe6;clip-path:polygon(0 0,100% 0,50% 100%)}
+#trust{display:flex;gap:6px;align-items:center;padding:7px 12px;font-size:12px;background:#140a20;white-space:nowrap}#trust b{font-weight:400;color:#c99bff}#trust i{flex:1;height:10px;background:#2c1a45;max-width:56px}#trust i.on{background:#a855f7}#trust.ok i.on{background:#6ee7a0}#trust.ok b{color:#6ee7a0}#trust span:last-child{margin-left:auto;color:#a99fbd}
+#box{height:214px;margin:0 10px;padding:10px 12px;position:relative;overflow:hidden;cursor:pointer;background:#0d0716;box-shadow:inset 0 0 0 3px #a855f7}
+#box.arena{padding:0;cursor:none}#box.arena canvas{width:100%;height:100%}
+#box button{display:block;width:100%;text-align:left;background:#1b0f2d;border:0;color:#f4efe6;font:inherit;font-size:15px;line-height:1.22;padding:9px 10px;margin-bottom:6px;cursor:pointer;border-left:4px solid #a855f7}
+#box button small{display:block;font-size:12px;color:#a99fbd;margin-top:2px}#box button:hover,#box button:focus-visible{background:#2f1a52;outline:0}#box button.x{opacity:.32;text-decoration:line-through;pointer-events:none}#box.sc{overflow-y:auto;touch-action:pan-y}
+.nx{position:absolute;right:12px;bottom:8px;color:#a855f7;animation:k 1s steps(2) infinite}@keyframes k{50%{opacity:0}}.why{color:#c99bff}
+#hud{display:flex;gap:9px;align-items:center;font-size:12px;white-space:nowrap;padding:8px 12px}#bar{flex:1;height:14px;background:#2c1a45;min-width:40px}#bar i{display:block;height:100%;background:#ff6b8a;transition:width .2s}
+#btn{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 10px}#btn button{font:inherit;font-size:13px;background:#1b0f2d;border:0;color:#f4efe6;padding:12px 0;cursor:pointer;box-shadow:inset 0 -3px 0 #4c2a80}
+#btn button:hover,#btn button:focus-visible{background:#2f1a52;outline:0}#btn button:active{transform:translateY(2px);box-shadow:none}#btn button:disabled{opacity:.35}#btn button.y{background:#a855f7;color:#080808;box-shadow:inset 0 -3px 0 #6427b8}
+#full{height:100%;position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:0 14px 8px;text-align:center}#full>canvas.b{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}#full>*{position:relative}
+#full h1{font-size:34px;font-weight:400;line-height:1.05;text-shadow:0 4px 0 #6427b8}#full p{background:rgba(8,8,8,.82);padding:9px 12px}
+#full .row{display:flex;justify-content:center;gap:0}#full .row canvas{height:min(17vh,118px);width:auto}
+#full button{font:inherit;background:#1b0f2d;border:0;color:#f4efe6;padding:13px 10px;cursor:pointer;box-shadow:inset 0 -3px 0 #4c2a80}#full button.y{background:#a855f7;color:#080808;box-shadow:inset 0 -3px 0 #6427b8}#full button:hover,#full button:focus-visible{outline:2px solid #f4efe6}#full button.q{color:#a99fbd}
+#full ul{list-style:none;text-align:left;background:rgba(8,8,8,.86);padding:10px 12px;display:grid;gap:6px;font-size:14px}#full li b{font-weight:400;color:#c99bff}#full .s{font-size:13px;color:#c9bfdb}
+#snd{position:fixed;left:6px;top:8px;background:#1b0f2d;border:0;color:#f4efe6;font:15px monospace;width:32px;height:32px;z-index:3;cursor:pointer}
+@media(min-width:461px){#snd{left:calc(50% - 224px)}}
+@media(max-height:640px){#box{height:190px}body{font-size:15px}#box button{font-size:14px;padding:7px 9px;margin-bottom:5px}#say{font-size:13.5px}#btn button{padding:9px 0}#full{gap:7px}#full h1{font-size:27px}#full button{padding:10px}#hud{padding:6px 12px}#trust{padding:5px 12px}}
+@media(prefers-reduced-motion:reduce){#scene.shake,.nx{animation:none}}
+</style></head><body><button id="snd" aria-label="Звук">♪</button><div id="g"></div><script>
+// t: ответ клиента, w: почему так. ok=1 верный ход. Имена и герои выдуманы.
+const PRODUCTS={
+ n:{name:'НАСТАВНИЧЕСТВО',list:[
+  {id:'teen',name:'Тимур, 18',full:'Лис Тимур, 18',bio:'Живёт с родителями, мечтает о Швейцарии и никому про это не говорит. Отбивается словом «потом»',clue:['Швейцария', 'страшно', 'свой блог'],hi:'Спасибо, я подумаю',idle:['Тимур смотрит в телефон','Тимур печатает... и стирает','Пахнет подростковой комнатой'],words:['дорого','потом','мама','подумаю'],
+   steps:[
+    {ok:0,q:[['А над чем думаешь?',1,'Ну... дороговато. И не уверен, что мне это сейчас нужно','Под «я подумаю» всегда лежит что-то ещё. Ты спросил, и он сказал'],
+     ['Хорошо, жду',0,'Я уже забыл, как тебя зовут','Ты отпустил его думать одного. Думать он не будет'],
+     ['Добрый день, вы подумали?',0,'Да я и не думал. Просто «нет» говорить неудобно','Он вежливо сказал «нет», а ты попросил повторить']]},
+    {q:[['А зачем тебе вообще деньги?',1,'Уехал бы в Швейцарию. Вёл бы блог, просто рассказывал бы на камеру','Вот это он и покупает. Не созвоны с тобой, а Швейцарию'],
+     ['Сейчас объясню, почему это выгодно',0,'Ага... ага... понятно','Ты закидал его информацией. Он покивал и ничего не почувствовал'],
+     ['Могу сделать скидку',0,'То есть цена была с потолка?','Он не просил скидку. Теперь он не верит цене']]},
+    {q:[['Допустим, ты уже там. Чем занимаешься?',1,'Снимаю, как живу. И не считаю, сколько осталось до зарплаты','Он сам рассказал, где хочет быть. Это точка Б'],
+     ['Круто. Так берёшь?',0,'Эээ... я вообще-то рассказывал','Рано. Он только начал мечтать, а ты уже про оплату'],
+     ['В Швейцарии дорого',0,'Спасибо, пап','С ним надо на равных. Воспитывать его есть кому']]},
+    {q:[['А почему до сих пор не начал?',1,'Страшно. Вдруг начну, и все увидят, что не вышло','Вот настоящее возражение. Не цена, а страх'],
+     ['У тебя есть на это время?',1,'Вечера свободные. Я их в телефоне сижу','Теперь он сам услышал, куда уходит время'],
+     ['Возьми себя в руки',0,'Ясно. Как все','Это он слышит каждый день дома']]}],
+   sell:'Он платит. Не за созвоны, а за то, о чём сам тебе рассказал',spare:'Ты не стал продавать. Он запомнил, что с ним поговорили по-человечески',push:'Он заплатил, чтобы ты отстал. На первый созвон он не придёт'},
+  {id:'boss',name:'Марат, 42',full:'Кот Марат, 42',bio:'Двадцать лет в бизнесе и один плохой курс за плечами. Проверяет каждого, кто открыл рот',clue:['сын', 'отец', 'выспаться'],hi:'Только не надо мне впаривать. Я всё это уже видел',idle:['Марат смотрит на часы','Марат ждёт, когда ты начнёшь впаривать','Пахнет дорогим кофе'],words:['впарить','видел','инфобиз','некогда'],
+   steps:[
+    {q:[['Вы правы, мусора полно. Я поспрашиваю и честно скажу, подходит вам или нет',1,'Хм. Ну спрашивайте. Только быстро','Ты не стал спорить. Он опустил руки, которыми закрывался'],
+     ['Но у нас-то всё по-другому!',0,'Так говорит каждый','Ровно это ему сказали в прошлый раз'],
+     ['Вы просто не до конца поняли',0,'Мальчик, мне сорок два','Ты ударил по его эго. Теперь он будет доказывать, что умнее']]},
+    {q:[['Почему вы вообще начали своё дело?',1,'Отец всю жизнь работал на дядю. Я так не хотел','Взрослому взрослый вопрос. Теперь ты знаешь, кто он'],
+     ['Какой у вас оборот?',0,'А вы из налоговой?','Закрытый вопрос про деньги, а вы ещё не знакомы'],
+     ['Хотите в Швейцарию?',0,'Я хочу в воскресенье выспаться','Это была чужая мечта. Свою он тебе ещё не рассказал']]},
+    {q:[['Допустим, денег уже хватает. Что дальше?',1,'Дальше... чтобы без меня всё не вставало. С сыном побыть','Главная мысль. Ему нужны не деньги, а вечера с сыном'],
+     ['Деньги лишними не бывают',0,'У меня в офисе такой плакат висит','Общая фраза. За неё никто не платит'],
+     ['Осталось два места',0,'И таймер небось есть?','Он сам так продаёт. Давление он видит сразу']]},
+    {q:[['Вы уже пробовали это решить? Что не сработало?',1,'Купил курс. Там мальчик с презентацией был. Вы хоть спросили','Прошлый опыт спрашивай всегда. Там лежит его страх'],
+     ['У вас есть на это время?',1,'Два часа в неделю найду. Если по делу','Теперь он сам прикинул, как это встанет в его жизнь'],
+     ['Так что, оформляем?',0,'Вот опять вы торопитесь','Он почти открылся, а ты достал договор']]}],
+   sell:'Он платит и говорит: «Вы первый, кто спросил»',spare:'Ты честно сказал, что ему сейчас не нужно. Он сохранил твой номер',push:'Он заплатил и попросил возврат в тот же вечер'},
+  {id:'troll',toxic:1,name:'Аноним',full:'Жаба Аноним',bio:'Сидит ночью под чужими постами. Покупать не собирается',clue:['хамит', 'не купит'],hi:'Сколько?! За что, за воздух? Давай бесплатно, а я погляжу, чего ты стоишь',idle:['Аноним пишет капсом','Аноним поставил клоуна под твой пост','Пахнет чужой злостью'],words:['ВОЗДУХ','СКАМ','🤡','ПОЗОР','БЕСПЛАТНО'],
+   steps:[
+    {q:[['А чего вы сами хотите?',2,'Хочу, чтоб такие, как ты, на завод пошли','Ты спросил по-человечески. Он всё равно хамит. Это не страх, это хамство'],
+     ['Ладно, могу бесплатно',0,'О! Тогда ещё ролики мне смонтируй','Ты сам себя продал за ноль'],
+     ['Вы не правы, вот отзывы',0,'Купленные','Ты оправдываешься. А он только этого и ждал']]},
+    {q:[['Я с вами нормально говорю',2,'А я с тобой нет','Всё, ты сделал достаточно. Послать его можно прямо сейчас'],
+     ['Извините, если обидел',0,'То-то же, сопляк','За что ты извинился?'],
+     ['Дайте мне шанс',0,'Попроси получше','Продажа, в которой ты просишь, уже проиграна']]}],
+   sell:'Он заплатил треть. Теперь он пишет тебе в три часа ночи',kick:'Ты послал его. В комнате стало тише',push:'Ты орёшь, он орёт. Он это любит, а ты потратил вечер'}
+ ]},
+ u:{name:'УСЛУГА: ТАРГЕТ',list:[
+  {id:'cup',name:'Аня, кофейня',full:'Зайка Аня, кофейня',bio:'Варит лучший раф на районе, спит по пять часов. Два телефона, и оба звонят',clue:['не успеваю', 'вечером пусто', 'устала'],hi:'Здравствуйте, мне нужен таргет. Сколько стоит?',best:'spare',idle:['У Ани звонит второй телефон','Аня отвечает тебе и ещё троим','Пахнет корицей'],words:['сколько?','таргет','срочно','прайс'],
+   steps:[
+    {q:[['А для чего вам именно таргет?',1,'Ну... у всех таргет. Гостей вечером мало','Она просит не то, что ей нужно. Она просит слово, которое слышала'],
+     ['Пятьсот долларов',0,'Дорого. Мне за сто предлагали','Ты назвал цену раньше, чем узнал задачу. Осталось сравнивать цифры'],
+     ['Займусь вашей лидогенерацией и охватами',0,'...Чем вы займётесь?','Она не поняла ни слова, а переспросить ей неудобно']]},
+    {q:[['Как гости приходят сейчас? Что больше всего бесит?',1,'Пишут каждый день! Я просто не успеваю отвечать','Вот. Заявки у неё есть'],
+     ['Запустим, и гости пойдут',0,'Куда пойдут? Я и этим не отвечаю','Ты обещаешь то, о чём она не просила'],
+     ['Начнём с маленького бюджета',0,'И что это изменит?','Ты торгуешься сам с собой']]},
+    {q:[['Допустим, таргет есть и пишут вдвое больше. Кто ответит?',1,'...Никто. Мне что, не таргет нужен?','Может, ей не таргет нужен. Ты спросил, и она поняла это сама'],
+     ['Так берёте?',0,'Ой, мне тут звонят','Ты торопишь того, кто и так не успевает'],
+     ['Главное начать, там разберёмся',0,'Это и пугает','Разбираться она будет одна, и она это знает']]}],
+   sell:'Ты продал ей таргет. Пишут вдвое больше, отвечать всё так же некому. Через месяц она ушла',spare:'Ты сказал: «Вам не таргет нужен, вам нужен человек на ответы». Она зовёт тебя это настроить',push:'Она заплатила, чтобы ты перестал писать. Отзыв ты прочитаешь сам'},
+  {id:'gym',name:'Руслан, спортзал',full:'Медведь Руслан, зал',bio:'Добрый, пока ему не врут. Прошлый таргетолог врал',clue:['пацаны', 'второй зал', 'пропали'],hi:'Работали мы с такими. Бюджет слили и пропали',idle:['Руслан скрестил руки','Руслан вспоминает прошлого таргетолога','Пахнет резиновым полом'],words:['слили','пропали','бюджет','отчёт'],
+   steps:[
+    {q:[['Расскажите, как это было. Что больше всего задело?',1,'Отчёты красивые, а в зале пусто. И трубку не берут','Ты дал ему выговориться. Теперь ты знаешь, чего он боится'],
+     ['Но я-то не такой',0,'Те тоже так говорили','Слова тут не помогут. Их ему уже говорили'],
+     ['Вам просто попались дураки',0,'А выбирал их я. Значит, и я дурак?','Ругаешь прошлых, а обижается он']]},
+    {q:[['Почему вы вообще открыли зал?',1,'Сам в подвале качался. Хотел, чтобы пацанам было куда прийти','Теперь вы говорите не про рекламу, а про его дело'],
+     ['Сколько готовы потратить?',0,'Уже нисколько','Он боится потерять деньги, а ты начал с денег'],
+     ['Я сделаю дешевле',0,'Дешевле уже было','Дёшево он уже покупал. Именно это его и сломало']]},
+    {q:[['Допустим, зал полный. Что дальше?',1,'Второй открою. И сам наконец потренируюсь','Вот за что он заплатит. За вторую дверь и свою тренировку'],
+     ['Полный зал это прибыль',0,'Спасибо, я в курсе','Ты объяснил хозяину зала, что такое зал'],
+     ['Вот моё портфолио, 40 страниц',0,'Угу. Посмотрю','Не посмотрит']]},
+    {q:[['Чего вы сейчас боитесь, если честно?',1,'Что опять заплачу, и со мной перестанут разговаривать','Скажи, как будет: доступы у него, отчёт каждую неделю, пропадать ты не будешь'],
+     ['Гарантирую результат',0,'Вот и те гарантировали','Обещание, которое он уже слышал'],
+     ['Решайте быстрее, время идёт',0,'Моё время, не твоё','Он боится, а ты его подгоняешь']]}],
+   sell:'Он вносит предоплату. Доступы остались у него, и ему спокойно',spare:'Ты не стал давить. Он позвонит сам, когда будет готов',push:'Он заплатил и ждёт, когда ты пропадёшь. Каждый твой отчёт он читает как враньё'},
+  {id:'meduza',toxic:1,name:'Заказчик',full:'Осьминог Заказчик',bio:'Восемь рук, и в каждой правки. Деньги держит в девятой',clue:['хамит', 'не заплатит'],hi:'Сделай тестовое бесплатно. Там работы на пять минут. Понравится, может, заплачу',idle:['Заказчик записывает голосовое на девять минут','Заказчик отправил «?» три раза','Пахнет правками'],words:['правки','ещё раз','???','срочно','племянник'],
+   steps:[
+    {q:[['Что вам нужно в итоге?',2,'Чтобы красиво. И вчера. Ты тупой?','Вопрос был нормальный. Ответ нет'],
+     ['Хорошо, сделаю',0,'Ну вот. Тут ещё семь правок','Пять минут закончились три часа назад'],
+     ['Просто я долго учился...',0,'Мой племянник за шаурму делает','Ты оправдываешься за свою цену']]},
+    {q:[['Давайте без оскорблений',2,'А то что ты мне сделаешь?','Ты предупредил. Дальше решаешь ты. Послать его можно прямо сейчас'],
+     ['Простите, переделаю',0,'И побыстрее','Ты работаешь бесплатно и ещё извиняешься'],
+     ['Ну хотя бы половину...',0,'Ха. Сначала результат','Ты торгуешься за право, чтобы тебя уважали']]}],
+   sell:'Он обещал заплатить потом. Потом не наступило',kick:'Ты послал его. Вечер снова твой',push:'Ты давишь, он пишет ещё семь правок'}
+ ]}
+};
+
+// Рисуется кодом, без картинок: герои-звери 64x72, фоны 160x112
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+function pen(x){const o={
+ r:(a,b,w,h,c)=>{x.fillStyle=c;x.fillRect(a|0,b|0,w|0,h|0)},
+ e:(cx,cy,rx,ry,c)=>{x.fillStyle=c;for(let y=Math.ceil(cy-ry);y<=cy+ry;y++){const k=1-((y-cy)/ry)**2;if(k<0)continue;const d=Math.round(rx*Math.sqrt(k));x.fillRect(Math.round(cx-d),y,d*2+1,1)}},
+ t:(pts,c)=>{x.fillStyle=c;const ys=pts.map(p=>p[1]);for(let y=Math.min(...ys);y<=Math.max(...ys);y++){let l=[];pts.forEach((p,i)=>{const q=pts[(i+1)%pts.length];if((p[1]<=y&&q[1]>y)||(q[1]<=y&&p[1]>y))l.push(p[0]+(y-p[1])/(q[1]-p[1])*(q[0]-p[0]))});l.sort((a,b)=>a-b);for(let i=0;i+1<l.length;i+=2)x.fillRect(Math.round(l[i]),y,Math.max(1,Math.round(l[i+1]-l[i])),1)}},
+ l:(a,b,c2,d,c)=>{x.fillStyle=c;const n=Math.max(Math.abs(c2-a),Math.abs(d-b),1);for(let i=0;i<=n;i++)x.fillRect(Math.round(a+(c2-a)*i/n),Math.round(b+(d-b)*i/n),1,1)}};return o}
+function outline(c,col){const w=c.width,h=c.height,x=c.getContext('2d'),s=x.getImageData(0,0,w,h),d=s.data,a=(i,j)=>i>=0&&j>=0&&i<w&&j<h&&d[(j*w+i)*4+3]>0,o=mk(w,h),y=o.getContext('2d');y.fillStyle=col;for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(!a(i,j)&&(a(i-1,j)||a(i+1,j)||a(i,j-1)||a(i,j+1)))y.fillRect(i,j,1,1);y.drawImage(c,0,0);return o}
+// m: -1 злится, 0 насторожен, 1 слушает, 2 доверяет, 3 получил удар
+function eyes(P,lx,rx,y,m,bl,iris){[lx,rx].forEach((x,k)=>{const s=k?-1:1;
+ if(m===2){P.l(x-3,y+1,x,y-2,'#1a1023');P.l(x,y-2,x+3,y+1,'#1a1023');P.l(x-3,y+2,x,y-1,'#1a1023');P.l(x,y-1,x+3,y+2,'#1a1023');return}
+ if(m===3){P.l(x-3*s,y-3,x+2*s,y,'#1a1023');P.l(x+2*s,y,x-3*s,y+3,'#1a1023');return}
+ if(bl){P.r(x-3,y+1,7,2,'#1a1023');return}
+ P.e(x,y,3.4,4.6,'#1a1023');P.e(x,y+1.6,2.2,2.4,iris);P.r(x-2,y-3,2,3,'#fff');P.r(x+1,y+2,1,1,'#fff');
+ if(m===-1){P.t([[x-5,y-6+(k?3:-1)],[x+5,y-6+(k?-1:3)],[x+5,y-4+(k?-1:3)],[x-5,y-4+(k?3:-1)]],'#1a1023')}
+ if(m===0){P.r(x-3,y-7+(k?0:0),7,1,'#1a1023')}
+ if(m===1){P.l(x-3,y-7,x,y-8,'#1a1023');P.l(x,y-8,x+3,y-7,'#1a1023')}})}
+function mouth(P,x,y,m,tk){const c='#1a1023';if(tk){P.e(x,y+1,2.4,2.4,c);P.r(x-1,y+2,3,1,'#ff6b8a');return}
+ if(m===2){P.l(x-4,y-1,x-2,y+1,c);P.r(x-2,y+1,5,1,c);P.l(x+2,y+1,x+4,y-1,c);P.r(x-1,y+2,3,1,'#ff6b8a')}
+ else if(m===1){P.l(x-3,y,x-1,y+1,c);P.l(x-1,y+1,x,y,c);P.l(x,y,x+1,y+1,c);P.l(x+1,y+1,x+3,y,c)}
+ else if(m===0)P.r(x-2,y+1,5,1,c);else{P.l(x-3,y+2,x-1,y,c);P.r(x-1,y,3,1,c);P.l(x+1,y,x+3,y+2,c)}}
+const blush=(P,a,b,y,c='#ff7d93')=>{P.e(a,y,2.6,1.3,c);P.e(b,y,2.6,1.3,c)};
+const HERO={
+ // Тимур: лисёнок в худи, наушники и телефон
+ teen(P,m,bl,tk,t){const O='#ff9a4d',D='#d96f2b',W='#fff1e0',V='#8b45e6',VD='#6427b8';
+  P.e(53,58,7,10,O);P.e(56,50,4,6,W);P.e(51,62,5,7,D);
+  P.e(32,64,17,14,V);P.r(16,64,33,8,V);P.e(20,66,5,9,VD);P.e(44,66,5,9,VD);P.r(26,51,13,3,VD);P.l(28,54,28,61,'#efe4ff');P.l(36,54,36,61,'#efe4ff');
+  P.t([[11,24],[14,3],[29,14]],O);P.t([[53,24],[50,3],[35,14]],O);P.t([[15,18],[16,8],[24,14]],'#43233f');P.t([[49,18],[48,8],[40,14]],'#43233f');
+  P.e(32,31,22,18,O);P.e(32,18,14,5,'#ffb473');P.t([[10,34],[32,43],[54,34],[48,46],[32,51],[16,46]],W);P.e(20,39,8,7,W);P.e(44,39,8,7,W);P.e(32,45,12,5,W);
+  P.t([[26,14],[31,24],[34,14]],D);P.t([[32,14],[37,22],[40,15]],D);
+  eyes(P,22,42,33,m,bl,'#7a3df0');P.r(31,39,3,2,'#1a1023');mouth(P,32,43,m,tk);blush(P,14,50,41);
+  P.e(9,33,4,7,'#f4efe6');P.e(55,33,4,7,'#f4efe6');P.e(9,33,2,5,V);P.e(55,33,2,5,V);for(let a=0;a<=60;a++){const k=Math.PI*(a/60);P.r(31-Math.cos(k)*23,29-Math.sin(k)*20,3,3,'#f4efe6')}
+  P.r(27,60,11,12,'#1a1023');P.r(28,61,9,9,t%6<3?'#bfe6ff':'#8fd0ff');P.e(25,66,3,3,O);P.e(39,66,3,3,O)},
+ // Марат: серый кот в костюме, часы, эспрессо
+ boss(P,m,bl,tk,t){const G='#9aa0b4',D='#747a90',W='#eef0f7',S='#2b2f4a',SD='#1d2036';
+  P.e(32,66,20,15,S);P.r(12,66,41,6,S);P.t([[24,52],[32,70],[40,52]],W);P.t([[30,54],[34,54],[36,68],[32,72],[28,68]],'#a855f7');P.t([[20,52],[25,52],[31,72],[22,72]],SD);P.t([[44,52],[39,52],[33,72],[42,72]],SD);
+  P.t([[12,22],[13,3],[28,13]],G);P.t([[52,22],[51,3],[36,13]],G);P.t([[15,17],[16,8],[23,13]],'#e8a5b4');P.t([[49,17],[48,8],[41,13]],'#e8a5b4');
+  P.e(32,31,22,18,G);P.r(31,13,3,8,D);P.r(25,14,2,6,D);P.r(38,14,2,6,D);P.r(10,29,5,2,D);P.r(10,34,5,2,D);P.r(50,29,5,2,D);P.r(50,34,5,2,D);
+  P.e(27,42,7,5.5,W);P.e(37,42,7,5.5,W);P.e(32,47,8,4,W);P.t([[26,49],[38,49],[32,55]],W);
+  eyes(P,22,42,31,m,bl,'#3fb58c');if(m<=0){P.r(18,27,9,2,G);P.r(38,27,9,2,G)}P.t([[29,37],[35,37],[32,40]],'#e8788f');mouth(P,32,43,m,tk);P.l(6,40,18,42,W);P.l(7,45,18,44,W);P.l(58,40,46,42,W);P.l(57,45,46,44,W);
+  if(m===2)blush(P,14,50,39);
+  P.e(51,62,4,4,G);P.r(48,66,8,2,'#ffd76a');P.r(50,51,9,8,'#fff');P.r(59,53,2,4,'#fff');P.r(51,52,7,2,'#6b3f22');const s=t%8;P.r(52,46-(s>>1),1,3,'#d9d5e6');P.r(56,44-((s+3)%8>>1),1,3,'#d9d5e6')},
+ // Аноним: жаба в капюшоне с клоунским носом
+ troll(P,m,bl,tk,t){const G='#7fce62',D='#56a03f',L='#d8f5b8',H='#3a2552',HD='#281739';
+  P.e(32,64,22,14,H);P.r(10,64,45,8,H);P.e(32,33,26,23,H);P.t([[22,14],[36,2],[42,14]],H);P.e(32,36,21,18,HD);
+  P.e(32,38,20,14,G);P.e(19,24,8,8,G);P.e(45,24,8,8,G);P.e(32,45,16,7,L);P.e(15,43,2,1,D);P.e(49,41,2,2,D);P.e(26,29,1,1,D);
+  P.e(19,24,6,6,'#fff');P.e(45,24,6,6,'#fff');
+  if(bl||m===2){P.r(13,24,13,2,'#1a1023');P.r(39,24,13,2,'#1a1023')}else if(m===3){eyes(P,19,45,24,3,0,'#000')}else{const d=t%10<5?1:-1;P.e(19+d,25,2.6,3.6,'#1a1023');P.e(45+d,25,2.6,3.6,'#1a1023');P.r(18+d,23,2,2,'#fff');P.r(44+d,23,2,2,'#fff');P.t([[12,16],[26,21],[26,24],[12,19]],G);P.t([[52,16],[38,21],[38,24],[52,19]],G);P.l(12,19,26,23,'#1a1023');P.l(52,19,38,23,'#1a1023')}
+  if(m===2||m===3){P.l(24,46,32,43,'#1a1023');P.l(32,43,40,46,'#1a1023')}else{P.l(17,40,24,45,'#1a1023');P.r(24,45,17,1,'#1a1023');P.l(40,45,47,40,'#1a1023');if(tk){P.r(24,46,17,4,'#7a1f3d');P.r(26,46,3,2,'#fff');P.r(36,46,3,2,'#fff')}else{P.r(27,46,3,2,'#fff');P.r(36,46,3,2,'#fff')}}
+  P.e(32,37,4.4,4.4,'#ff4b5c');P.r(30,34,2,2,'#ffc2c8');
+  P.r(18,60,29,10,'#1a1023');P.r(19,61,27,8,'#4a3a66');for(let i=0;i<8;i++){P.r(21+i*3,62,2,2,(t+i)%5?'#8d7bb0':'#fff');P.r(21+i*3,65,2,2,(t*2+i)%7?'#8d7bb0':'#fff')}P.e(15,65,4,3,G);P.e(49,65,4,3,G)},
+ // Аня: зайка-бариста с двумя телефонами
+ cup(P,m,bl,tk,t){const W='#fff4ef',S='#f0d3cd',A='#b0703f',AD='#8a5229',R='#ff9fb2';const w=t%12<2?2:0;
+  P.e(22,12-w,6,14,W);P.e(43,13,6,13,W);P.e(22,13-w,2.6,10,R);P.e(43,14,2.6,9,R);
+  P.e(32,65,17,14,'#a8d8c8');P.r(16,65,33,7,'#a8d8c8');P.r(23,55,19,17,A);P.r(27,52,2,5,A);P.r(37,52,2,5,A);P.r(27,63,11,6,AD);P.t([[31,58],[34,58],[33,61]],W);
+  P.e(32,36,22,17,W);P.e(32,24,12,5,'#fff');
+  P.t([[15,29],[24,18],[34,21],[24,25]],'#c98a5a');P.t([[30,21],[42,18],[50,29],[40,25]],'#c98a5a');P.e(32,20,6,3,'#c98a5a');
+  eyes(P,22,42,36,m,bl,'#b5552d');P.t([[30,41],[34,41],[32,43]],R);mouth(P,32,44,m,tk);blush(P,14,50,43,'#ffb0bd');if(m<=0){P.e(54,24,2,3,'#8fd0ff');P.r(54,20,1,2,'#8fd0ff')}
+  const z=t%4<2?1:-1;P.r(4+z,46,8,13,'#1a1023');P.r(5+z,47,6,10,'#c58bff');P.r(53-z,46,8,13,'#1a1023');P.r(54-z,47,6,10,'#ffd76a');P.e(12,60,4,4,W);P.e(53,60,4,4,W)},
+ // Руслан: медведь-тренер с гантелью
+ gym(P,m,bl,tk,t){const B='#a8683c',D='#824a26',L='#f0cfa4',Rr='#a855f7';const u=t%8<4?0:1;
+  P.e(32,66,23,15,B);P.r(9,66,47,6,B);P.t([[20,53],[45,53],[48,72],[17,72]],Rr);P.r(20,51,4,8,Rr);P.r(41,51,4,8,Rr);P.e(32,53,8,4,B);P.r(28,62,9,2,'#fff');P.r(28,66,9,2,'#fff');
+  P.e(12,16,7,7,B);P.e(52,16,7,7,B);P.e(12,16,4,4,'#e89a86');P.e(52,16,4,4,'#e89a86');
+  P.e(32,31,24,19,B);P.e(32,17,13,4,'#bd7c4e');P.e(32,42,11,7,L);P.r(9,22,47,4,'#f4efe6');P.r(9,25,47,1,'#c9c0d6');P.r(29,22,6,4,Rr);
+  eyes(P,20,44,33,m,bl,'#3a77d6');P.e(32,38,4,2.6,'#1a1023');P.r(30,36,2,1,'#fff');mouth(P,32,43,m,tk);blush(P,11,53,40,'#e2745c');
+  P.e(8,60-u,6,6,B);P.r(0,56-u,4,10,'#5b5670');P.r(13,56-u,4,10,'#5b5670');P.r(1,57-u,2,8,'#8d86a8');P.r(14,57-u,2,8,'#8d86a8');P.r(4,60-u,9,2,'#d9d5e6');P.e(56,64,6,6,B)},
+ // Заказчик: осьминог, в каждом щупальце правки
+ meduza(P,m,bl,tk,t){const V='#e86bb0',D='#b8458a',L='#ffb3dc';const s=t%8<4?0:1;
+  [[12,60,4,70],[20,64,16,71],[44,64,48,71],[52,60,60,70]].forEach(([a,b,c,d],i)=>{for(let k=0;k<=10;k++)P.e(a+(c-a)*k/10+Math.sin(k/2+i+s)*1.5,b+(d-b)*k/10,4-k*.18,3,k%3?V:D)});
+  P.e(32,30,25,24,V);P.e(22,16,7,5,L);P.e(15,24,2,3,L);P.r(9,34,47,20,V);for(let i=0;i<5;i++)P.e(13+i*9.5,55+((i+s)%2),5,6,i%2?D:V);
+  P.r(12,8,40,3,'#1a1023');P.t([[18,8],[21,-1],[43,-1],[46,8]],'#1a1023');P.r(20,5,25,2,'#ffd76a');
+  eyes(P,21,43,34,m,bl,'#5a2ea6');P.e(21,34,7,7,'rgba(0,0,0,0)');mouth(P,32,43,m===2?0:m,tk);blush(P,12,52,42,'#ff94c8');
+  [[2,42-s],[54,44+s]].forEach(([a,b],i)=>{P.r(a,b,9,12,'#fff');P.r(a+1,b+2,6,1,'#ff4b5c');P.r(a+1,b+5,7,1,'#ff4b5c');P.r(a+1,b+8,4,1,'#ff4b5c')})},
+};
+function hero(id,m=0,t=0,tk=0){const c=mk(68,76),x=c.getContext('2d');x.translate(2,3);HERO[id](pen(x),m,t%26===0||t%26===9?1:0,tk,t);return outline(c,'#160b22')}
+const BG={};
+function bg(id){if(BG[id])return BG[id];const c=mk(160,112),P=pen(c.getContext('2d')),R=(s=>()=>(s=s*16807%2147483647)/2147483647)(id.length*977+id.charCodeAt(0));
+ const city=(y,col,win)=>{for(let x=0;x<160;){const w=9+R()*13|0,h=14+R()*34|0;P.r(x,y-h,w,h,col);for(let j=y-h+3;j<y-3;j+=5)for(let i=x+2;i<x+w-2;i+=4)if(R()<.45)P.r(i,j,2,2,win);x+=w+1}};
+ const sky=(a,b)=>{P.r(0,0,160,112,a);for(let j=0;j<112;j+=2)if(j>40)P.r(0,j,160,1,b);for(let i=0;i<26;i++)P.r(R()*160,R()*46,1,1,'#cbb8ec')};
+ if(id==='teen'){P.r(0,0,160,112,'#1d1233');P.r(16,8,56,50,'#0c0718');sky;for(let i=0;i<12;i++)P.r(18+R()*50,10+R()*20,1,1,'#fff');for(let x=18;x<70;x+=9){const h=8+R()*22|0;P.r(x,56-h,8,h,'#33205c');for(let j=58-h;j<54;j+=5)P.r(x+2+(R()*3|0),j,2,2,'#ffd76a')}P.r(43,8,2,50,'#4a3277');P.r(14,57,60,3,'#4a3277');P.r(104,14,20,26,'#3b2560');P.t([[114,18],[120,32],[108,32]],'#a855f7');P.r(130,22,16,20,'#3b2560');P.e(138,32,5,5,'#ffd76a');P.r(0,88,160,24,'#130a24');P.r(0,86,160,2,'#4a3277');P.r(112,70,48,20,'#2f1c52');P.r(112,66,48,5,'#6d3fb3')}
+ else if(id==='boss'){sky('#171a33','#1c2040');city(84,'#0f1126','#5a63a8');city(92,'#262b52','#ffd76a');for(let i=0;i<5;i++)P.r(i*40-1,0,3,92,'#3a406e');P.r(0,90,160,22,'#4a2f3a');P.r(0,90,160,2,'#7a5060')}
+ else if(id==='troll'){sky('#0e1410','#121b15');city(94,'#0a0f0c','#3f7d3a');P.r(0,94,160,18,'#1b241d');for(let i=0;i<9;i++){const a=R()*150|0,b=R()*70|0;P.r(a,b,12,8,'#24382a');P.r(a+2,b+2,7,1,'#66a35a');P.r(a+2,b+5,5,1,'#66a35a')}}
+ else if(id==='cup'){P.r(0,0,160,112,'#3d2430');P.r(0,0,160,14,'#7a3f4a');for(let i=0;i<10;i++)P.r(i*16,14,8,7,i%2?'#f4d9c8':'#c65a6a');P.r(12,34,136,3,'#8a5a3e');for(let i=0;i<9;i++){P.r(16+i*15,26,8,8,['#f4efe6','#a8d8c8','#c58bff'][i%3]);P.r(24+i*15,28,2,4,'#f4efe6')}[34,126].forEach(a=>{P.r(a,14,1,26,'#1a1023');P.e(a,42,6,4,'#ffd76a');P.e(a,56,13,9,'#4d2f36')});P.r(0,90,160,22,'#6b4230');P.r(0,88,160,3,'#a8704c')}
+ else if(id==='gym'){P.r(0,0,160,112,'#1f2430');for(let j=0;j<86;j+=9)for(let i=(j/9%2)*9;i<160;i+=18)P.r(i,j,17,8,'#272d3c');P.r(10,20,40,30,'#8fa8c9');P.t([[14,48],[30,22],[36,22],[20,48]],'#b8cce4');P.r(108,26,44,3,'#8d86a8');[112,122,136,146].forEach(a=>P.r(a,20,4,15,'#5b5670'));P.r(108,52,44,3,'#8d86a8');[112,122,136,146].forEach(a=>P.r(a,45,4,17,'#a855f7'));P.r(0,88,160,24,'#14171f');for(let i=0;i<20;i++)P.r(i*8,90+(i%3)*6,4,2,'#1d222e')}
+ else if(id==='meduza'){P.r(0,0,160,112,'#1c0f2e');for(let i=0;i<16;i++){const a=R()*146|0,b=R()*84|0,w=14+R()*16|0;P.r(a,b,w,9,i%2?'#33194f':'#45205f');P.r(a+2,b+3,w-6,1,'#ff4b5c');P.r(a+2,b+6,w-9,1,'#8a4aa8')}P.r(0,92,160,20,'#10071c');P.r(0,92,160,1,'#a855f7')}
+ else{sky('#120a24','#170d2e');P.e(124,24,9,9,'#f4efe6');P.e(128,21,8,8,'#120a24');city(96,'#1c1038','#6d3fb3');city(106,'#2f1a5c','#ffd76a');P.r(0,106,160,6,'#0a0514')}
+ return BG[id]=c}
+
+const $=i=>document.getElementById(i),g=$('g'),TG=window.Telegram&&Telegram.WebApp,QS=new URLSearchParams(location.search);
+const BOT=QS.get('b')||'bmvpbot',SITE='https://be-mvp.github.io/';
+let R,C,busy=0,snd=1,AC,mood=0,talkT=0,tick=0,loop=0;
+try{if(TG){TG.ready();TG.expand();TG.setHeaderColor&&TG.setHeaderColor('#080808');TG.setBackgroundColor&&TG.setBackgroundColor('#080808');TG.disableVerticalSwipes&&TG.disableVerticalSwipes()}}catch(e){}
+const buzz=k=>{try{TG&&TG.HapticFeedback&&(k==='ok'?TG.HapticFeedback.notificationOccurred('success'):TG.HapticFeedback.impactOccurred(k))}catch(e){}};
+// куда ведут кнопки: в Telegram открываем страницу, в макете сообщаем родителю
+function go(a){if(parent!==window)return parent.postMessage({mvp:a==='guide'?'guide':a},'*');
+ const u=a==='guide'?SITE+'guides/svyazka.html':a==='L'?SITE+'?l='+(/^[123]$/.test(QS.get('l'))?QS.get('l'):1)+'&b='+BOT:'https://t.me/'+BOT+'?start=gbuy';
+ if(TG&&TG.initData){a==='buy'?(TG.openTelegramLink(u),setTimeout(()=>TG.close(),300)):TG.openLink(u)}else window.open(u,'_blank')}
+// ---- звук: свои мелодии, по одной на героя
+const ac=()=>AC=AC||new (window.AudioContext||webkitAudioContext)();
+const beep=(f,d=.04,t='square',v=.03,w=0)=>{if(!snd)return;try{const A=ac(),o=A.createOscillator(),a=A.createGain(),s=A.currentTime+w;o.type=t;o.frequency.value=f;a.gain.setValueAtTime(v,s);a.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(a).connect(A.destination);o.start(s);o.stop(s+d)}catch(e){}};
+const TUNE={teen:[57,[0,3,7,10,7,3,5,8,12,8,5,3,2,7,10,7]],boss:[50,[0,7,3,7,0,8,3,8,-2,5,2,5,0,7,3,2]],troll:[45,[0,1,0,6,0,1,7,6,0,1,0,8,7,6,1,3]],cup:[60,[0,4,7,4,9,7,4,2,5,9,12,9,7,4,2,-1]],gym:[48,[0,0,7,0,5,0,3,5,0,0,8,0,7,5,3,2]],meduza:[52,[0,6,3,9,6,3,0,1,0,6,3,10,9,6,3,1]]};
+function music(id){clearInterval(loop);loop=0;if(!id)return;let i=0;const [b,n]=TUNE[id],hz=k=>440*2**((k-69)/12);loop=setInterval(()=>{if(!snd||!AC||document.hidden)return;const q=C&&C.fast?1:0;beep(hz(b+n[i%16]+12),.13,'triangle',.028);if(i%4===0)beep(hz(b+n[i%16]-12),.26,'square',.012);if(q&&i%2)beep(hz(b+n[(i*5)%16]+24),.05,'square',.007);i++},165)}
+$('snd').onclick=()=>{snd=!snd;$('snd').style.opacity=snd?1:.35};
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const B=(t,f,c)=>{const b=el('button',t,c);b.onclick=()=>{beep(520,.07);buzz('light');f()};return b};
+function full(kids,b='title'){music();clearInterval(tick);g.innerHTML='';const f=el('div');f.id='full';const k=mk(160,112);k.className='b';k.getContext('2d').drawImage(bg(b),0,0);f.append(k,...kids);g.append(f)}
+const row=(l,m=()=>1)=>{const r=el('div',null,'row');l.forEach((id,i)=>r.append(hero(id,m(i),4)));return r};
+function best(k){let s=[];try{s=JSON.parse(localStorage.mvpg||'[]');if(k&&!s.includes(k)){s.push(k);localStorage.mvpg=JSON.stringify(s)}}catch(e){}return s}
+function title(){const n=best().length;full([row(['teen','boss','cup','gym']),el('h1','Я клиент'),el('p','Три клиента. Уворачивайся от отговорок, лови то, что человек говорит на самом деле. Продай, отпусти или пошли'),el('p',n?'Концовок найдено: '+n+' из 3':'Концовок всего три','s'),B('Продаю наставничество',()=>start('n'),'y'),B('Продаю услугу: таргет',()=>start('u'),'y')])}
+const BAG=()=>[
+ {k:'guide',n:'Гайд по связкам',c:1,s:'Лечит полностью. Откроется настоящий гайд'},
+ {k:'lesson',n:'Видеоурок',c:1,s:'Лечит полностью. Откроется урок, четыре минуты'},
+ {k:'sushi',n:'Суши с первой оплаты',c:2,s:'+10 к уважению'},
+ {k:'proof',n:'Скрин оплаты',c:1,s:'Два удара пройдут мимо'},
+ {k:'bag',n:'Жёлтая сумка курьера',c:1,s:'Ты вспомнил, что бывало хуже. Следующий бой идёт вдвое медленнее'}];
+function start(p){try{ac().resume()}catch(e){}R={p,i:0,hp:20,lv:0,log:[],bag:BAG(),shield:0,slow:0};card()}
+function card(){const d=PRODUCTS[R.p].list[R.i];full([row([d.id],()=>d.toxic?0:0),el('h1',d.full),el('p',d.bio),el('p','Клиент '+(R.i+1)+' из 3','s'),B('Начать разговор',fight,'y')],d.id)}
+// ---- сцена
+function fight(){const d=PRODUCTS[R.p].list[R.i];C={d,step:0,tr:0,push:0,turn:0,hint:0,need:d.toxic?1:d.steps.length-1};mood=0;
+g.innerHTML='<div id="scene"><canvas width="160" height="112"></canvas><div id="say"></div></div><div id="trust"></div><div id="box"></div><div id="hud"><span>УВАЖЕНИЕ</span><div id="bar"><i></i></div><span id="hp"></span><span id="lv"></span></div><div id="btn"></div>';
+[['СПРОСИТЬ',talk],['СУМКА',bag],['ПРОДАТЬ',sell],['ДАВИТЬ',push],['ОТПУСТИТЬ',spare],['ПОСЛАТЬ',kick]].forEach(([t,f])=>{const b=el('button',t);b.onclick=()=>{if(!busy){beep(420,.06);buzz('light');f()}};$('btn').append(b)});hud();
+const x=$('scene').firstChild.getContext('2d');let t=0;const draw=()=>{t++;x.drawImage(bg(d.id),0,0);const up=t%8<4?0:1,ho=C.gone?Math.min(90,(C.gone+=4)):0;x.globalAlpha=C.gone?Math.max(0,1-ho/60):1;x.fillStyle='rgba(0,0,0,.35)';x.fillRect(50,109,60,3);x.drawImage(hero(d.id,mood,t,talkT-->0&&t%4<2),46+(C.jolt?(t%2?-3:3):0),36+up+ho/4);x.globalAlpha=1;if(C.jolt)C.jolt--;(C.fx=C.fx||[]).forEach(p=>{p.y-=p.v;p.l--;x.fillStyle=p.c;x.fillRect(p.x,p.y,2,2)});C.fx=C.fx.filter(p=>p.l>0)};clearInterval(tick);tick=setInterval(draw,110);draw();
+music(d.id);run([['',d.hi]],menu)}
+const spark=(c,n=12)=>{for(let i=0;i<n;i++)C.fx.push({x:50+Math.random()*60,y:50+Math.random()*55,v:.8+Math.random()*2,l:6+Math.random()*9,c})};
+const she=()=>C.d.id==='cup',nm=()=>C.d.name.split(',')[0],ready=()=>!C.d.toxic&&C.tr>=C.need;
+function hud(){const T=$('trust');T.innerHTML='';T.className=ready()?'ok':'';T.append(el('b',C.d.toxic?'ХАМСТВО':'ДОВЕРИЕ'));for(let i=0;i<C.need;i++)T.append(el('i',null,i<(C.d.toxic?C.step:C.tr)?'on':''));T.append(el('span',C.d.name));
+$('lv').textContent=R.lv?'ДОЖИМ '+R.lv:'';$('hp').textContent=R.hp+'/20'+(R.shield?' +щит':'');$('bar').firstChild.style.width=R.hp*5+'%';const b=$('btn').children;b[2].className=b[4].className=ready()?'y':'';b[5].className=C.d.toxic&&C.step>0?'y':'';b[0].className=!ready()&&!C.d.toxic&&C.d.steps[C.step]?'y':''}
+function lock(v){busy=v;[...$('btn').children].forEach(b=>b.disabled=!!v)}
+// строки: [рассказчик, реплика клиента, 'why', настроение]
+function run(l,cb){lock(1);const b=$('box');b.className='';let i=0;const next=()=>{if(i>=l.length){b.onclick=null;return cb()}const [t,s,w,m]=l[i++];if(m!=null)mood=m;if(s!=null){$('say').textContent=s;talkT=Math.min(16,4+s.length/5|0);beep(C.d.toxic?120:210,.1,'triangle',.05)}if(!t)return s!=null&&i<l.length?next():wait(next);type(t,w,next)};next();
+function wait(n){b.innerHTML='';b.append(el('p',nm()+' ждёт, что ты скажешь'),el('span','▼','nx'));b.onclick=n}
+function type(t,w,n){b.innerHTML='';const p=el('p','',w?'why':'');b.append(p);let k=0;const T=setInterval(()=>{k+=1;p.textContent=t.slice(0,k);if(k%3===0)beep(w?330:260,.02,'square',.016);if(k>=t.length)end()},20);const end=()=>{clearInterval(T);p.textContent=t;b.append(el('span','▼','nx'));b.onclick=n};b.onclick=end}}
+function menu(){lock(0);const d=C.d;mood=ready()?2:d.toxic?0:C.push?-1:C.tr?1:0;hud();const b=$('box');b.className='';b.onclick=null;b.innerHTML='';b.append(el('p',ready()?nm()+' тебе доверяет. Теперь можно продать, а можно отпустить':d.toxic&&C.step>0?nm()+' не хочет покупать. Он хочет хамить':d.idle[(C.step+C.push+C.turn)%d.idle.length]));if(C.hint&&!d.toxic&&d.steps[C.step])b.append(el('p','Зацепка есть: один плохой вопрос вычеркнут','why'))}
+function pick(l){const b=$('box');b.innerHTML='';b.className='sc';b.onclick=null;b.scrollTop=0;l.forEach(([t,f,c,s])=>{const x=el('button',t,c);if(s)x.append(el('small',s));x.onclick=e=>{e.stopPropagation();beep(520,.06);buzz('light');f()};b.append(x)})}
+function talk(){const s=C.d.steps[C.step];if(!s)return run([['Вы уже обо всём поговорили']],menu);let cut=C.hint?s.q.filter(q=>!q[1])[0]:null;C.hint=0;
+pick([...s.q].sort(()=>Math.random()-.5).map(q=>{const [t,ok,a,w]=q;return [t,()=>{C.step++;if(ok)C.tr++;if(ok===1){spark('#6ee7a0');[523,659,784].forEach((f,i)=>beep(f,.1,'triangle',.05,i*.07))}else if(!ok){C.jolt=4;beep(120,.2,'sawtooth',.04)}hud();
+run([['Ты: «'+t+'»'],[w,a,1,ok===1?1:-1]],()=>ready()||C.step>=C.d.steps.length?after():dodge(after,ok===1?-1:ok===2?0:1))},q===cut?'x':'']}))}
+function after(){if(!C.d.toxic&&!ready()&&C.step>=C.d.steps.length)return run([[nm()+(she()?' ушла думать. То есть просто ушла':' ушёл думать. То есть просто ушёл'),'Ладно, я напишу',0,0],['Ты говорил, но так никого и не узнал',null,1]],()=>out('gone'));
+if(ready()&&!C.y){C.y=1;mood=2;spark('#6ee7a0',26);buzz('ok');[523,659,784,1046].forEach((f,i)=>beep(f,.16,'triangle',.05,i*.09));hud();return run([[(she()?'Она':'Он')+' тебе доверяет. Отговорок больше не будет']],menu)}menu()}
+// ---- сумка
+function bag(){const l=R.bag.filter(i=>i.c);pick([...l.map(i=>[i.n+(i.c>1?' x'+i.c:''),()=>use(i),'',i.s]),['Назад',menu]])}
+function use(i){i.c--;const heal=n=>{R.hp=Math.min(20,R.hp+n);spark('#ff6b8a',18);[392,523,659].forEach((f,k)=>beep(f,.12,'triangle',.05,k*.08));buzz('ok');hud()};
+if(i.k==='guide'||i.k==='lesson'){const a=i.k==='guide'?'guide':'L';heal(20);C.hint=1;lock(1);const b=$('box');b.innerHTML='';b.className='sc';b.onclick=null;b.append(el('p',i.k==='guide'?'Ты открыл гайд по связкам. Уважение восстановлено':'Ты включил урок. Уважение восстановлено'));b.lastChild.style.marginBottom='8px';b.append(B(i.k==='guide'?'📘 Открыть гайд':'🎬 Смотреть урок',()=>go(a)),B('Вернуться в разговор',menu));return}
+if(i.k==='sushi'){heal(10);return run([['Лосось, рис и первые деньги, которые ты взял сам. +10 к уважению']],()=>foe(menu))}
+if(i.k==='proof'){R.shield=2;hud();return run([['Ты посмотрел на скрин оплаты. Тебе уже платили, значит, заплатят ещё. Два удара пройдут мимо']],()=>foe(menu))}
+R.slow=1;run([['Ты вспомнил, как развозил еду. Чужое «я подумаю» после этого не страшно. Время пошло медленнее']],()=>foe(menu))}
+const foe=cb=>ready()?cb():dodge(cb,0);
+// ---- дожим
+const PUSH=['Ты пишешь третье сообщение за день','Ты пишешь: «Цена сгорит через час»','Ты звонишь в девять вечера'];
+function push(){C.push++;R.lv++;C.jolt=6;mood=3;spark('#ff4b5c');beep(90,.25,'sawtooth',.06);buzz('heavy');hud();const d=C.d,t=PUSH[(R.lv-1)%3];
+if(d.toxic){if(C.push<2)return run([[t,'Ты мне ещё поори'],['Давить на хама бесполезно. Он за этим и пришёл',null,1,-1]],()=>dodge(menu,2));return run([[t],[d.push,'ХА-ХА-ХА',1,-1]],()=>out('mud'))}
+if(C.push<3)return run([[t,C.push===1?'Можно без этого?':'Хватит мне писать...'],[C.push===1?'Дожим работает быстро, а доверие после него не вернёшь':'Человек уже согласен на всё, лишь бы это кончилось',null,1,-1]],()=>{C.tr=Math.max(0,C.tr-1);C.y=0;dodge(menu,C.push)});
+run([[t,'Всё, всё! Куда платить?'],[d.push,null,1]],()=>out('push'))}
+// ---- продажа: назвал цену и молчишь
+function sell(){const d=C.d;if(d.toxic)return run([['Ты называешь цену','Ладно, кину треть. И чтоб летал'],[d.sell,null,1]],()=>{dmg(8);out('bad')});
+if(!ready())return run([['Ты называешь цену','Мне надо подумать'],[C.tr?'Рано. Ты узнал'+(she()?' её':' его')+' только наполовину':(she()?'Она':'Он')+' не понимает, за что платить. Ты ничего не знаешь про этого человека',null,1,0]],()=>dodge(menu,1));
+run([['Ты называешь цену','...'],['Теперь самое трудное. Молчи и ничего не нажимай',null,1,0]],()=>hush(ok=>{if(ok)return run([[d.sell,d.best==='spare'?'Ну... давайте попробуем':'Хорошо. Куда платить?',1,2]],()=>out(d.best==='spare'?'wrong':'sell'));
+C.sl=(C.sl||0)+1;run([['Ты заговорил первым','О, так можно дешевле?'],['Назвал цену, дальше очередь клиента. Попробуй ещё раз',null,1,1]],menu)}))}
+function hush(cb){lock(1);const b=$('box');b.innerHTML='';b.className='arena';b.onclick=null;const v=el('canvas');b.append(v);const W=v.width=b.clientWidth,H=v.height=b.clientHeight,x=v.getContext('2d'),T=5200,W2=['Могу скинуть','Ну что, берёшь?','Можно и в рассрочку','Ты тут?','Бонус добавлю'];let t0=0,done=0,n=0,pp=[];
+const fin=o=>{if(done)return;done=1;v.removeEventListener('pointerdown',bad);removeEventListener('keydown',bad);b.className='';cb(o)},bad=()=>{beep(110,.25,'sawtooth',.06);buzz('heavy');fin(0)};setTimeout(()=>{if(!done){v.addEventListener('pointerdown',bad);addEventListener('keydown',bad)}},500);
+(function f(t){if(done)return;t0=t0||t;const e=t-t0;if(e>T){[659,784,988].forEach((q,i)=>beep(q,.15,'triangle',.05,i*.09));return fin(1)}if(e>700+n*900&&n<5){const w=W2[n%5];x.font='16px Px';const m=x.measureText(w).width+24;pp.push([w,8+Math.random()*(W-m-16),38+((n*2)%5)*((H-96)/4),m]);n++;beep(740,.05)}
+x.fillStyle='#0d0716';x.fillRect(0,0,W,H);x.font='16px Px';pp.forEach(([w,a,c,m],i)=>{const j=Math.sin(e/60+i)*2;x.fillStyle='#a855f7';x.fillRect(a,c+j,m,32);x.fillStyle='#080808';x.fillText(w,a+12,c+22+j)});x.fillStyle='#c9bfdb';x.font='15px Px';const s='Молчи. Не трогай экран';x.fillText(s,(W-x.measureText(s).width)/2,24);x.fillStyle='#2c1a45';x.fillRect(12,H-18,W-24,8);x.fillStyle='#6ee7a0';x.fillRect(12,H-18,(W-24)*e/T,8);requestAnimationFrame(f)})(performance.now())}
+function spare(){const d=C.d;if(ready())return run([[d.spare,'Спасибо тебе',1,2]],()=>out('spare'));if(d.toxic)return run([['Ты терпишь','Слабак'],['Ты пощадил его, а себя нет',null,1,-1]],()=>dodge(menu,1));run([['Рано отпускать. Ты ещё не узнал, кто перед тобой',null,1]],()=>dodge(menu,0))}
+function kick(){const d=C.d;if(d.toxic){R.hp=20;hud();C.gone=1;buzz('ok');[523,659,784,1046].forEach((f,i)=>beep(f,.18,'square',.04,i*.11));return run([[d.kick,'...',0,3],['Самоуважение восстановлено полностью'],['Сначала уважай себя, потом узнавай клиента',null,1]],()=>out('kick'))}
+run([['Ты послал '+(she()?'её':'его'),'Я же просто спросить хотел'+(she()?'а':''),0,3],['Хамства тут не было. Был страх, а ты его не разглядел',null,1]],()=>out('lost'))}
+function dmg(n){R.hp=Math.max(0,R.hp-n);hud();beep(110,.15,'sawtooth',.06);buzz('medium');const s=$('scene');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake')}
+// ---- бой: у каждого героя свои удары. b: тело для столкновений (круг r или прямоугольник w,h)
+const tx=(x,s,a,b,c,z=18)=>{x.font=z+'px Px';x.fillStyle=c;x.fillText(s,a,b)};
+const ball=(x,a,b,r,c,h)=>{x.fillStyle=c;for(let y=-r;y<=r;y+=2){const d=Math.sqrt(Math.max(0,r*r-y*y));x.fillRect(Math.round((a-d)/2)*2,Math.round((b+y)/2)*2,Math.round(d)*2,2)}if(h){x.fillStyle=h;x.fillRect(a-r*.5,b-r*.6,4,4)}};
+const ATK={
+teen:[{n:'Сообщения всплывают и не отправляются',go(S){S.every(620,()=>{const w=S.word(),m=S.m(w)+22;S.add({x:Math.random()*(S.W-m),y:S.H+30,w:m,h:28,s:Math.random()*6,up(d,e){this.y-=1.15*d*S.k;this.x+=Math.sin(e/300+this.s)*1.1*d},dr(x){x.fillStyle='#6d3fb3';x.fillRect(this.x,this.y,this.w,this.h);x.fillRect(this.x+8,this.y+this.h,8,5);tx(x,w,this.x+11,this.y+20,'#fff',16)}})})}},
+ {n:'Тимур печатает... и стирает',go(S){S.every(1000,i=>{const gap=30+Math.random()*(S.W-60);for(let a=12;a<S.W;a+=26)if(Math.abs(a-gap)>34)S.add({x:a,y:-10-(i%2?a/9:(S.W-a)/9),r:6,up(d){this.y+=1.75*d*S.k},dr(x){ball(x,this.x,this.y,6,'#c9b3ff')}})})}}],
+boss:[{n:'Время Марата стоит дорого',go(S){const L=Math.hypot(S.W,S.H)/2+20;[[1,L,.0125],[-1,L*.62,-.019]].forEach(([k,l,v],i)=>S.add({a:i?2.2:-1.57,on:0,keep:1,up(d,e){this.on=e>800;if(this.on)this.a+=v*d*S.k},hit(px,py){if(!this.on)return 0;const cx=S.W/2,cy=S.H/2,ux=Math.cos(this.a),uy=Math.sin(this.a),t=(px-cx)*ux+(py-cy)*uy;return t>14&&t<l&&Math.abs((px-cx)*-uy+(py-cy)*ux)<7},dr(x){const cx=S.W/2,cy=S.H/2;x.fillStyle=this.on?(i?'#ffd76a':'#fff'):'#5b5670';for(let r=0;r<l;r+=5)x.fillRect(Math.round((cx+Math.cos(this.a)*r)/2)*2-3,Math.round((cy+Math.sin(this.a)*r)/2)*2-3,6,6);ball(x,cx,cy,9,'#a855f7')}}))}},
+ {n:'Кофе горячий, как его характер',go(S){S.every(300,()=>{const a=10+Math.random()*(S.W-20);S.add({x:a,y:-8,r:5,v:1.2,up(d){this.v+=.035*d*S.k;this.y+=this.v*d*S.k},dr(x){ball(x,this.x,this.y,5,'#a8683c','#f0cfa4');x.fillStyle='#a8683c';x.fillRect(this.x-2,this.y-11,4,6)}})});S.every(1700,()=>S.slide(S.word(),1.5))}}],
+troll:[{n:'Аноним кидается носами',go(S){for(let i=0;i<4;i++)setTimeout(()=>S.add({x:i%2?20:S.W-20,y:20,r:10,vx:(i%2?1:-1)*(1.7+i*.25),vy:1.4+i*.2,keep:1,up(d){this.x+=this.vx*d*S.k;this.y+=this.vy*d*S.k;if(this.x<10&&this.vx<0||this.x>S.W-10&&this.vx>0){this.vx*=-1.04;beep(300,.03)}if(this.y<10&&this.vy<0||this.y>S.H-10&&this.vy>0)this.vy*=-1.04},dr(x){ball(x,this.x,this.y,10,'#ff4b5c','#ffc2c8')}}),i*750)}},
+ {n:'Капслок. Смотри, где мигает строка',go(S){S.every(880,()=>{const w=S.word(),m=S.m(w,24),y=30+(Math.random()*4|0)*((S.H-44)/3),l=Math.random()<.5;S.add({x:l?-m:S.W,y:y-18,w:m,h:20,z:0,up(d){this.z+=d*16;if(this.z>520)this.x+=(l?1:-1)*5.2*d*S.k},dr(x){if(this.z<520){if((this.z/90|0)%2)return;x.fillStyle='#4a1626';x.fillRect(0,y-20,S.W,24)}else tx(x,w,this.x,y,'#7fce62',24)}})})}}],
+cup:[{n:'Звонят оба телефона',go(S){S.every(1050,i=>{const l=i%2,a=l?18:S.W-18,b=30+Math.random()*(S.H-60);S.add({x:a,y:b,keep:1,z:0,up(d){this.z+=d*16*S.k;if(this.z>3000)this.dead=1},hit(px,py){const q=Math.hypot(px-a,py-b),r=(this.z-450)*.085;if(this.z<450)return q<14;const an=Math.atan2(py-b,px-a);return Math.abs(q-r)<6&&Math.sin(an*3+i)>-.35},dr(x){const j=Math.sin(this.z/25)*2;x.fillStyle=l?'#c58bff':'#ffd76a';x.fillRect(a-8+j,b-13,16,26);x.fillStyle='#1a1023';x.fillRect(a-6+j,b-10,12,18);const r=(this.z-450)*.085;if(r>0){x.fillStyle=l?'#c58bff':'#ffd76a';for(let k=0;k<72;k++){const an=k/72*6.283;if(Math.sin(an*3+i)>-.35)x.fillRect(Math.round((a+Math.cos(an)*r)/2)*2-2,Math.round((b+Math.sin(an)*r)/2)*2-2,5,5)}}}})})}},
+ {n:'Заказов больше, чем рук',go(S){S.every(520,i=>{const l=i%2;S.add({x:l?-20:S.W,y:20+Math.random()*(S.H-50),w:20,h:18,s:Math.random()*6,b:0,up(d,e){this.x+=(l?1.9:-1.9)*d*S.k;this.y+=Math.sin(e/220+this.s)*1.5*d*S.k},dr(x){x.fillStyle=['#f4efe6','#a8d8c8','#ff9fb2'][i%3];x.fillRect(this.x,this.y,16,18);x.fillRect(this.x+16,this.y+4,4,9);x.fillStyle='#6b3f22';x.fillRect(this.x+2,this.y+2,12,4)}})})}}],
+gym:[{n:'Проходи между блинами',go(S){S.every(1150,i=>{const gap=58,c=40+Math.random()*(S.H-80),l=i%2;[[0,c-gap/2],[c+gap/2,S.H]].forEach(([a,b])=>S.add({x:l?-22:S.W,y:a,w:20,h:b-a,up(d){this.x+=(l?1.8:-1.8)*d*S.k},dr(x){x.fillStyle='#8d86a8';x.fillRect(this.x+7,this.y,6,this.h);x.fillStyle='#5b5670';for(let q=this.y;q<this.y+this.h-6;q+=16){x.fillRect(this.x,q,20,12)}x.fillStyle='#a855f7';x.fillRect(this.x-2,a?this.y:this.y+this.h-8,24,8)}}))})}},
+ {n:'Руслан роняет штангу. Смотри на тень',go(S){S.every(760,()=>{const a=26+Math.random()*(S.W-52);S.add({x:a-24,y:-30,w:48,h:22,z:0,v:0,up(d){this.z+=d*16;if(this.z>480){if(!this.s){this.v+=.32*d*S.k;this.y+=this.v*d*S.k;if(this.y>S.H-24){this.y=S.H-24;this.s=1;this.q=0;beep(70,.12,'sawtooth',.05)}}else{this.q+=d*16;if(this.q>420)this.dead=1}}},keep:1,dr(x){if(this.z<480||!this.s){x.fillStyle='rgba(255,75,92,.28)';x.fillRect(a-24,0,48,S.H)}x.fillStyle='#d9d5e6';x.fillRect(this.x+8,this.y+8,32,5);x.fillStyle='#a855f7';x.fillRect(this.x,this.y,10,22);x.fillRect(this.x+38,this.y,10,22)}})})}}],
+meduza:[{n:'Правки сами тебя находят',go(S){S.every(900,i=>{const l=i%2;S.add({x:l?-10:S.W+10,y:Math.random()*S.H,r:10,vx:l?1.6:-1.6,vy:0,z:0,keep:1,up(d){this.z+=d*16*S.k;const q=Math.atan2(S.py-this.y,S.px-this.x);if(this.z<2300){this.vx+=Math.cos(q)*.07*d;this.vy+=Math.sin(q)*.07*d;const v=Math.hypot(this.vx,this.vy),m=1.75;if(v>m){this.vx*=m/v;this.vy*=m/v}}else if(this.z>4200)this.dead=1;this.x+=this.vx*d*S.k;this.y+=this.vy*d*S.k},dr(x){tx(x,'?',this.x-7,this.y+9,this.z<2300?'#ff94c8':'#8a4aa8',28)}})})}},
+ {n:'Щупальца лезут снизу',go(S){const n=6,w=S.W/n;S.every(820,()=>{const f=Math.random()*n|0;[f,(f+2+(Math.random()*2|0))%n].forEach(k=>S.add({x:k*w+7,y:S.H,w:w-14,h:S.H,z:0,keep:1,top:S.H*(.12+Math.random()*.3),up(d){this.z+=d*16*S.k;if(this.z>560)this.y+=(this.z<1150?-1:1)*Math.min(7*d,this.z<1150?Math.max(0,this.y-this.top):99);if(this.z>1700)this.dead=1},dr(x){if(this.z<560){if((this.z/90|0)%2){x.fillStyle='#3a1730';x.fillRect(this.x,0,this.w,S.H)}return}x.fillStyle='#e86bb0';x.fillRect(this.x,this.y+8,this.w,S.H);ball(x,this.x+this.w/2,this.y+this.w/2,this.w/2,'#e86bb0');x.fillStyle='#ffb3dc';for(let q=this.y+16;q<S.H;q+=18)x.fillRect(this.x+this.w/2-5,q,10,8)}}))})}}]};
+// lvl: -1 слушает тебя (мягче), 0 обычный, 1 злится, 2 очень злится
+function dodge(cb,lvl=0){lock(1);C.fast=1;$('say').textContent='';mood=C.d.toxic?-1:lvl>0?-1:0;const b=$('box');b.innerHTML='';b.onclick=null;b.className='arena';const v=el('canvas');b.append(v);const W=v.width=b.clientWidth,H=v.height=b.clientHeight,x=v.getContext('2d'),K={},A=ATK[C.d.id][C.turn++%2],T=lvl<0?4600:5600;
+let px=W/2,py=H*.72,inv=900,t0=0,last=0,ob=[],tm=[],trail=[],dead=0,clue=null,got=0,over=0;
+const S={W,H,k:(lvl<0?.82:1+lvl*.12)*(R.slow?.5:1)*(R.i?1:.92),px,py,every:(ms,f)=>tm.push({ms:ms/(lvl<0?.8:1+lvl*.1),f,n:0,at:650}),add:o=>{ob.push(o);return o},word:()=>C.d.words[Math.random()*C.d.words.length|0],m:(w,z=16)=>{x.font=z+'px Px';return x.measureText(w).width},
+slide(w,q){const m=S.m(w,18),l=Math.random()<.5;S.add({x:l?-m:W,y:14+Math.random()*(H-40),w:m,h:16,up(d){this.x+=(l?q:-q)*d*S.k},dr(x){tx(x,w,this.x,this.y+14,'#fff',18)}})}};R.slow=0;A.go(S);
+const cl=C.d.clue[C.turn%C.d.clue.length],cm=S.m(cl,16)+18;
+let gx=null,gy=0;const dn=e=>{gx=e.clientX;gy=e.clientY},mv=e=>{if(e.pointerType==='mouse'){const r=v.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;return}if(gx==null)return dn(e);px+=(e.clientX-gx)*1.25;py+=(e.clientY-gy)*1.25;gx=e.clientX;gy=e.clientY;px=Math.max(8,Math.min(W-8,px));py=Math.max(8,Math.min(H-8,py))},up=()=>gx=null;
+const kd=e=>{K[e.key]=1;if(e.key.startsWith('Arrow'))e.preventDefault()},ku=e=>K[e.key]=0,ev=[['pointerdown',dn],['pointermove',mv],['pointerup',up],['pointercancel',up],['keydown',kd],['keyup',ku]];ev.forEach(([n,f])=>addEventListener(n,f));
+const stop=()=>{over=1;C.fast=0;ev.forEach(([n,f])=>removeEventListener(n,f));b.className='';if(dead)return fall(cb);if(got&&!C.d.toxic){C.hint=1;return run([['Ты услышал: «'+cl+'». Это зацепка для следующего вопроса',null,1]],cb)}cb()};
+(function f(t){if(over||!v.isConnected)return;if(!t0)t0=last=t;const d=Math.min(40,t-last)/16;last=t;const e=t-t0,s=2.7*d;if(K.ArrowLeft||K.a)px-=s;if(K.ArrowRight||K.d)px+=s;if(K.ArrowUp||K.w)py-=s;if(K.ArrowDown||K.s)py+=s;S.px=px=Math.max(8,Math.min(W-8,px));S.py=py=Math.max(8,Math.min(H-8,py));
+tm.forEach(q=>{if(e>q.at&&e<T-900){q.f(q.n++);q.at=e+q.ms}});
+if(!clue&&e>T*.3)clue={x:24+Math.random()*(W-cm-48),y:28+Math.random()*(H-80),b:e};
+x.fillStyle='#0d0716';x.fillRect(0,0,W,H);x.fillStyle='#170d26';for(let i=0;i<W;i+=24)x.fillRect(i,0,1,H);for(let i=0;i<H;i+=24)x.fillRect(0,i,W,1);
+if(clue&&!got&&e<clue.b+2600){const q=Math.sin(e/160)*3,l=(clue.b+2600-e)/2600;x.fillStyle='#6ee7a0';x.fillRect(clue.x-2,clue.y+q-2,cm+4,30);x.fillStyle='#0d2417';x.fillRect(clue.x,clue.y+q,cm,26);x.fillStyle='#6ee7a0';x.fillRect(clue.x,clue.y+q+24,cm*l,2);tx(x,cl,clue.x+9,clue.y+q+18,'#6ee7a0',16);if(px>clue.x-6&&px<clue.x+cm+6&&py>clue.y-6&&py<clue.y+34){got=1;R.hp=Math.min(20,R.hp+1);hud();spark('#6ee7a0');beep(880,.12,'triangle',.06);beep(1175,.14,'triangle',.05,.08);buzz('light')}}
+ob.forEach(o=>{o.up(d,e);o.dr(x);const h=o.hit?o.hit(px,py):o.r?Math.hypot(px-o.x,py-o.y)<o.r+4:px+4>o.x&&px-4<o.x+o.w&&py+4>o.y&&py-4<o.y+o.h&&!(o.z<480);if(h&&e>inv&&e<T){inv=e+950;if(R.shield){R.shield--;hud();beep(660,.1);spark('#ffd76a')}else{dmg(3+(lvl>0?1:0));if(!R.hp)dead=1}}});
+ob=ob.filter(o=>!o.dead&&(o.keep||o.x>-260&&o.x<W+260&&o.y>-120&&o.y<H+60));
+trail.push([px,py]);if(trail.length>7)trail.shift();trail.forEach(([a,c],i)=>{x.fillStyle='rgba(168,85,247,'+i*.07+')';x.fillRect(a-3,c-3,6,6)});
+if(e>inv||(e/70|0)%2||e<900){const D=(r,c)=>{x.fillStyle=c;for(let q=-r;q<=r;q+=2){const n=r-Math.abs(q);x.fillRect(Math.round(px)-n,Math.round(py)+q,n*2+2,2)}};if(R.shield)D(13,'#ffd76a');D(10,'#fff');D(7,'#a855f7');x.fillStyle='#fff';x.fillRect(px-2,py-4,3,3)}
+if(e<1500){x.font='14px Px';const m=x.measureText(A.n).width;x.fillStyle='rgba(8,8,8,.75)';x.fillRect((W-m)/2-8,4,m+16,22);tx(x,A.n,(W-m)/2,20,'#c9bfdb',14)}
+if(R.i===0&&C.turn===1&&e<2600){const q='Води пальцем. Зелёное лови';x.font='14px Px';const m=x.measureText(q).width;x.fillStyle='rgba(8,8,8,.75)';x.fillRect((W-m)/2-8,H-26,m+16,22);tx(x,q,(W-m)/2,H-10,'#6ee7a0',14)}
+x.fillStyle='#a855f7';x.fillRect(0,H-3,W*(1-e/T),3);
+if(dead||e>T)return stop();requestAnimationFrame(f)})(performance.now())}
+function fall(cb){music();run([['Самоуважение кончилось. Ты согласился на всё'],['Стоп. Ты вспомнил, сколько стоит твоё время. Вставай',null,1]],()=>{R.hp=20;hud();music(C.d.id);cb()})}
+function out(k){R.log.push([C.d.name,k,she(),C.d.id]);lock(1);R.i++;R.i<3?card():end()}
+const FEM={sell:'заплатила сама',spare:'отпущена по-хорошему',push:'дожата',gone:'ушла думать',lost:'послана зря'};
+const RES={sell:'заплатил сам',spare:'отпущен по-хорошему',kick:'послан',push:'дожат',gone:'ушёл думать',lost:'послан зря',bad:'купил и сел на шею',mud:'перекричал тебя',wrong:'купила не то'};
+function end(){const n=k=>R.log.filter(l=>l[1]===k).length,good=n('sell')+n('spare')+n('kick'),pressed=n('push')+n('mud');let h,t;
+if(pressed===3||n('push')===2&&!good)h='Все дожаты',t='Деньги пришли один раз. Написать тебе больше некому, и советовать тебя никто не будет';
+else if(good===3)h='Свои люди',t='Ты никого не дожимал. Ты узнал людей и не дал сесть себе на шею';
+else h='Посередине',t='Где-то спросил, где-то поторопился. Клиенты запомнят и то и другое';
+const s=best(h),u=el('ul');R.log.forEach(([a,k,f])=>{const i=el('li',a+' — ');i.append(el('b',f&&FEM[k]||RES[k]));u.append(i)});const OK={sell:2,spare:2,wrong:0,push:3,gone:0,lost:3,bad:-1,mud:-1,kick:3};
+full([row(R.log.map(l=>l[3]),i=>OK[R.log[i][1]]),el('h1',h),el('p',t),u,el('p','Концовок найдено: '+s.length+' из 3','s'),B('Открыть видеоурок',()=>go('L'),'y'),B('Вступить в MVP',()=>go('buy'),'y'),B('Сыграть за другой продукт',()=>start(R.p==='n'?'u':'n'),'q')])}
+document.fonts.load('20px Px').then(title,title);
+</script></body></html>
